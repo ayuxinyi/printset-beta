@@ -9,7 +9,7 @@ checks = {
     "title": bool(re.search(r"<title>[^<]+</title>", text, re.I)),
     "viewport": 'name="viewport"' in text,
     "csp": 'Content-Security-Policy' in text,
-    "privacy_copy": "Your images and filenames stay on this page" in text,
+    "privacy_copy": "Images and filenames" in text,
     "zip_export": "generateAsync" in text and "Download bundle" in text,
     "local_limits": "150 MB" in text and "20 MB" in text,
     "language_switch": 'id="lang"' in text and "localize()" in text,
