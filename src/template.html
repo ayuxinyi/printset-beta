@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="@@POLICY@@">
+  <meta name="description" content="Check printable wall art sets for missing sizes, duplicate files and low resolution. Pack original JPGs and PNGs by ratio in your browser.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#164e3a">
+@@WEB_LINKS@@
+  <title>@@NAME@@ | Printable wall art checker</title>
+  <style>@@CSS@@</style>
+</head>
+<body>
+  <noscript>Printset needs JavaScript to check your files on this device. 请启用 JavaScript 在本机检查图片。</noscript>
+  <header>
+    <div class="brand"><img src="@@ICON@@" width="34" height="34" alt="">@@NAME@@</div>
+    <nav aria-label="Printset">
+      <span id="connection"></span>
+      <button type="button" id="help" class="text" data-z="使用指南" data-e="Quick guide">Quick guide</button>
+      <button type="button" id="lang" lang="zh-CN">中文</button>
+    </nav>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="title">
+      <div>
+        <h1 id="title" data-z="上架前，核对整套数字画" data-e="Check your print set">Check your print set</h1>
+        <p data-z="找出漏图、重复文件和像素不足的图片。通过后按比例打包，保留每张原图。" data-e="Find missing sizes, identical files and undersized prints. Pack your originals into one ZIP per ratio."></p>
+      </div>
+      <div id="prints" aria-hidden="true"></div>
+    </section>
+    <section class="drop" id="drop" aria-labelledby="drop-title">
+      <div>
+        <h2 id="drop-title" data-z="拖入一套裁好的 JPG 或 PNG" data-e="Drop a set of cropped JPGs or PNGs here"></h2>
+        <p id="names" data-z="同一幅画用相同前缀，如 Dune_2x3.jpg、Dune_3x4.jpg。最多 50 张，共 150 MB。" data-e="Use one name per artwork, like Dune_2x3.jpg and Dune_3x4.jpg. Up to 50 files, 150 MB total."></p>
+      </div>
+      <div class="actions">
+        <button id="add" class="primary" data-z="追加图片" data-e="Add files" hidden></button>
+        <button id="pick" class="primary" aria-describedby="names" data-z="选择图片" data-e="Choose images">Choose images</button>
+        <button id="clear" class="text" data-z="清空" data-e="Clear"></button>
+      </div>
+      <input id="files" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" multiple hidden>
+    </section>
+    <p id="notice" role="status" aria-live="polite"></p>
+    <div id="inputs">
+      <label><span data-z="作品数" data-e="Artworks"></span><select id="count"><option value="0" data-z="自动" data-e="Auto"></option></select></label>
+      <label><span data-z="打印精度" data-e="Resolution"></span><select id="ppi"><option>150</option><option>200</option><option>240</option><option>300</option></select> PPI</label>
+      <label><span data-z="打印尺寸" data-e="Print sizes"></span><select id="tier">
+        <option value="0" data-z="小幅" data-e="Small"></option>
+        <option value="1" data-z="标准" data-e="Standard" selected></option>
+        <option value="2" data-z="大幅" data-e="Large"></option>
+      </select></label>
+      <label><span data-z="后两种比例" data-e="Last two ratios"></span><select id="last"></select></label>
+      <button id="log" class="text" data-z="保存检查清单" data-e="Save checklist"></button>
+    </div>
+@@OPTIONS@@
+    <p id="countHint" class="hint" hidden></p>
+    <div class="frame">
+      <div class="boardhead">
+        <div>
+          <h2 id="h"></h2>
+          <p id="s" aria-live="polite"></p>
+        </div>
+        <div class="actions">
+          <button id="demo" data-z="查看问题示例" data-e="Try a sample"></button>
+          <button id="fix" data-z="换成完整示例" data-e="Load corrected sample" hidden></button>
+          <button id="manage" data-z="调整文件分组" data-e="Edit groups" hidden></button>
+        </div>
+      </div>
+      <div class="wrap" role="region" aria-labelledby="h" tabindex="0">
+        <table id="grid" hidden></table>
+        <p id="none" hidden></p>
+      </div>
+      <section class="issues" id="issues" aria-live="polite" hidden></section>
+    </div>
+    <div class="below">
+      <div>
+        <p id="reason"></p>
+        <p id="saved" role="status" aria-live="polite"></p>
+      </div>
+      <button id="export" class="primary" disabled data-z="下载交付包" data-e="Download bundle"></button>
+    </div>
+    <details id="edit" hidden>
+      <summary data-z="核对文件名和分组" data-e="Review filenames and grouping"></summary>
+      <p data-z="一行代表一个文件。同一幅画使用相同的作品名，调整这里的内容不会改动磁盘原件。" data-e="Each row is one file. Give all sizes of an artwork the same name. Edits here leave your originals untouched."></p>
+      <div id="list"></div>
+    </details>
+    <details id="guide">
+      <summary data-z="使用指南与检查规则" data-e="Quick guide and checks"></summary>
+      <ol>
+        <li data-z="先选整套已经裁好的图片，或点“换成完整示例”看打包效果。选你的文件会直接替换示例。" data-e="Start with prepared images or try the corrected sample. Your first selection replaces the sample."></li>
+        <li data-z="选择作品数、出售的打印尺寸和精度。3 幅画各 5 种比例就需要 15 张图。自动计数无法发现整幅作品漏选。" data-e="Match the count, print sizes and PPI to your listing. Three artworks in five sizes need 15 files. Auto count can miss a whole artwork."></li>
+        <li data-z="比例取短边除以长边，横竖图都可以。尺寸乘以每英寸像素数（PPI）后四舍五入。比例允许 0.6% 误差。" data-e="Both orientations work. We divide the short side by the long side, allow 0.6% ratio error and round size in inches × pixels per inch (PPI)."></li>
+        <li data-z="若分组有误，点表格中的文件检查。缺图用“追加图片”，尺寸不够请换原图。只有内容完全相同的文件会标记为重复。" data-e="Select a file in the table to check its group. Add any missing images and replace small files. Only byte-identical copies are flagged."></li>
+        <li data-z="下载后只解压外层一次。把里面各比例的 ZIP 分别上传。每包限 20,000,000 字节，含说明和 ZIP 自身开销。" data-e="Unzip the download once. Upload the inner ZIPs separately. Each must fit within 20,000,000 bytes including guides and archive overhead."></li>
+      </ol>
+      <p data-z="原图与元数据会保留，分享前请检查隐私、版权、构图与真实清晰度。这里不裁图、不放大，也不连接店铺。" data-e="Images keep their metadata. Review privacy, rights, crops and sharpness yourself. Printset does no cropping, upscaling or shop uploads."></p>
+    </details>
+    <details id="privacy">
+      <summary data-z="图片隐私与离线使用" data-e="Privacy and offline use"></summary>
+      <p data-z="图片和文件名只在本标签页中处理。刷新或关闭会清空工作内容。网页可缓存工具本身，浏览器会保留你保存的文件。" data-e="Files and names stay in this tab. Reloading or closing clears your work. The app itself can be cached. Files you download remain on your device."></p>
+      @@PRIVACY@@
+    </details>
+  </main>
+  <footer>
+    <span>@@NAME@@ @@VERSION@@</span>
+    <span data-z="独立工具，与 Etsy 无关联。" data-e="Independent tool. Not affiliated with Etsy."></span>
+@@FOOTER@@
+  </footer>
+  @@SCRIPTS@@
+</body>
+</html>

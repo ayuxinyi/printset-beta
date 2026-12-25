@@ -1,9 +1,7 @@
 # Privacy
 
-Printset beta processes selected images and filenames in the current browser tab. It does not include analytics, advertising pixels, a remote API, an upload endpoint, or an account system.
+Printset reads image data and filenames locally in the browser. The working set is never sent to an upload service or saved in the offline app cache. Refreshing or closing the tab clears the working set. Downloaded archives retain original image metadata.
 
-Images are decoded into browser memory for dimension checks and thumbnails. ZIP files are generated locally with the browser's File and Blob APIs. Refreshing or closing the page clears the current working data. Browser history, downloads, and operating-system temporary files remain governed by your browser and operating system.
+GitHub Pages hosts the public site. When you load it, the host receives standard connection information. If you choose to use GitHub Issues, keep personal details and original files out of public reports.
 
-The public beta is an independent tool and is not affiliated with Etsy or any other marketplace. Do not use it as the sole review for regulated, confidential, or rights-sensitive material.
-
-If a future version adds payments, analytics, hosted storage, or support uploads, this notice must be updated before those features are enabled.
+Read the [full bilingual privacy notice](../privacy.html).

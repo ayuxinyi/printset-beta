@@ -1,36 +1,52 @@
 # Printset
 
-Printset is a local-first checker for printable digital-art bundles. It checks a set of already-cropped JPG or PNG files for missing ratios, exact duplicate files, mismatched aspect ratios, insufficient pixel dimensions, and ZIP size limits. When every slot passes, it creates one ZIP per configured ratio in the browser.
+Check a printable wall art set in your browser. Printset compares every artwork with the expected print ratios, catches exact duplicates and checks the final ZIP sizes before you download. Original JPGs and PNGs stay on your device.
 
-Live beta: https://ayuxinyi.github.io/printset-beta/
+**[Open Printset](https://ayuxinyi.github.io/printset-beta/?lang=en)** · [中文界面](https://ayuxinyi.github.io/printset-beta/?lang=zh) · [Download the offline edition](https://github.com/ayuxinyi/printset-beta/releases/latest/download/Printset-Offline.zip)
 
-The current public build is a free beta. It does not require an account, upload files, or send images to a server.
+## Try it in one minute
 
-## Use it
+1. The opening sample intentionally has three problems. Dune is missing a size, one Tide export is too small, and one Mesa image is a renamed copy.
+2. Choose **Load corrected sample**. All 15 positions should pass. The five sizes below the table include the guides and ZIP overhead.
+3. Choose **Download sample** and extract the outer ZIP once. Each inner ZIP has three originals and a printing guide.
 
-Open the public site or open `app/index.html` directly in a desktop browser. Choose a sample to see the workflow, then select the files for one bundle. Use the grouping editor when filenames do not follow a consistent pattern. Set the artwork count when an entire artwork might be missing.
+## Check your own listing
 
-## Scope
+Prepare five cropped files per artwork. Use a common prefix. For example, one complete row might be `Dune_2x3.jpg`, `Dune_3x4.jpg`, `Dune_4x5.jpg`, `Dune_11x14.jpg`, and `Dune_A3.jpg`.
 
-Printset expects five already-cropped ratios per artwork. It does not crop images, identify near-duplicates, judge visual quality, validate copyright, connect to a shop, or process payment. Review the previews and generated ZIP contents before publishing a listing.
+Choose the count you actually intend to sell. Auto detection cannot detect an entirely missing artwork. Select the resolution and print sizes you promise your buyer. The first three ratios are 2:3, 3:4 and 4:5. Pick any pair of 11:14, ISO A, 5:7 and square for the last two.
 
-## Offline use
+Click a file in the table to edit its group or replace just that image. Drop additional images to fill gaps. Save the checklist for your own records. When the set passes, extract the downloaded bundle once and check each inner ZIP before uploading it to your marketplace.
 
-After the first successful load from the public site, the browser can cache the application shell for later offline opening. Local `file://` opening still works without a service worker.
+| Limit | How it works |
+| --- | --- |
+| Up to 10 artworks | 50 files and 150,000,000 bytes per import including existing files |
+| 20,000,000 bytes per inner ZIP | Includes instructions and archive overhead. Original images are stored without recompression |
+| 150, 200, 240 or 300 PPI | Short and long sides are checked against rounded pixel targets, independent of orientation |
+| 0.6% ratio tolerance | The filename hint and actual dimensions must agree. A manual assignment cannot override geometry |
 
-## Local verification
+Printset catches byte-identical duplicates. Review crops, sharpness, rights and any personal metadata separately. It does not crop, upscale, connect to a shop, take payments or perform marketplace uploads. This is an independent project.
 
-```bash
+## Offline use and privacy
+
+A supported browser can cache the site after the initial load. Alternatively extract the offline edition and double-click `Printset.html`. It includes a bilingual guide and 15 examples for practice. No account or network connection is required to use the extracted app. Work is cleared on reload. [Privacy notice](https://ayuxinyi.github.io/printset-beta/privacy.html)
+
+## 中文快速上手
+
+打开网页，点“换成完整示例”。看到 15 个位置全部通过后可下载示例包。处理自己的图片时，按商品承诺选择作品数、打印精度、尺寸和比例。点表格中的文件可以改分组、单张替换或移除。缺图时可直接拖入补充。下载交付包后只解压外层一次，上传前请检查各个内包。详见[中英文操作指南](docs/START.txt)。
+
+## Build and verify
+
+The project uses Python 3.10+ and Node.js 22+ for local checks. No package install or external runtime resource is needed.
+
+```sh
+python3 scripts/build.py
 python3 scripts/check_build.py
-python3 -m http.server 4173 --directory app
+node --test tests/*.test.cjs
+python3 scripts/package_release.py
+python3 -m http.server 4173 --bind 127.0.0.1 --directory app
 ```
 
-Then visit `http://127.0.0.1:4173/` and run the sample workflow.
+Edit the files in `src/` and regenerate the root and `app/` pages. Both paths remain usable. The downloadable ZIP is created in `dist/`. Open the local page at [127.0.0.1](http://127.0.0.1:4173/). See the [release checks](docs/TESTING.md).
 
-## Privacy
-
-See [`docs/PRIVACY.md`](docs/PRIVACY.md). The app is designed to run entirely in the browser. No analytics, remote API, upload endpoint, or account is included in this beta.
-
-## Rights
-
-The public beta is available for evaluation. Copyright remains with the publisher unless a separate license is provided. The bundled JSZip library retains its own MIT/GPL license text inside the HTML file.
+The bundled JSZip 3.10.1 and pako notices are included with the code. The original beta commit [de8cffd](https://github.com/ayuxinyi/printset-beta/tree/de8cffd) carried a [license notice](https://github.com/ayuxinyi/printset-beta/blob/de8cffd/LICENSE). Later additions do not include a new open-source license grant.

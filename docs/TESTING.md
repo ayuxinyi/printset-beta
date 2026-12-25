@@ -1,0 +1,16 @@
+# Verifying a Printset build
+
+The build check verifies both entry points, script syntax, content hashes, permissions, local assets and the self-contained offline edition. The Node tests independently exercise image metadata, resolution, counts, duplicate handling, ZIP boundaries, archive bytes and offline routing.
+
+Use these steps for final browser acceptance.
+
+1. Open the sample. Expect 12 of 15 valid positions and blocked download. Switch to the corrected sample. Expect 15 of 15 and five sizes. Change to 300 PPI to confirm the sample blocks again.
+2. Choose 15 independently prepared files including a landscape group, a non-Latin name and JPEGs. Inspect the exported checklist. Check individual inner archives, original bytes and print guide filenames.
+3. Keep 15 files but substitute an exact copy with a different name. Check for a duplicate. Remove a size, use Add files and then Replace all. The second selection starts a fresh set.
+4. Test unreadable files, mismatched dimensions, insufficient pixels, unassigned ratios and a missing whole artwork. Use a keyboard to edit the names, remove one entry and replace a single image. Return from the sample and verify the previous settings and originals.
+5. Select a square and a 5:7 set. Check that changing the last two columns cannot silently move an image to a different ratio.
+6. Check 50 and 51 images, the 150 MB total, and a final stored ZIP of exactly 20,000,000 bytes. An extra byte should block export even before a download is attempted.
+7. Switch languages and inspect keyboard navigation and small viewports. Check the privacy page. Disable the network after the worker is active. Reload and export both a sample and a custom set. Open the privacy page and the index.html alias offline.
+8. Extract the actual release archive. Open Printset.html directly, import the 15 practice images and repeat the core workflow. No browser extension, account, installer or server is needed.
+
+An emulated viewport is not physical mobile hardware. A successful ZIP check does not demonstrate marketplace acceptance.
