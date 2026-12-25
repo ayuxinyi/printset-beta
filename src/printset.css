@@ -73,6 +73,14 @@ p { color:var(--quiet); overflow-wrap:anywhere }
 .hero-meta { margin-top:28px; display:flex; align-items:center; gap:9px; flex-wrap:wrap }
 .hero-meta>span { display:inline-flex; align-items:center; gap:8px; padding:7px 10px; border:1px solid rgba(22,90,70,.16); border-radius:99px; background:rgba(255,255,255,.62); color:var(--quiet); font-size:12px }
 .hero-meta b { color:var(--green); font-size:11px }
+.purpose { display:grid; grid-template-columns:minmax(250px,.9fr) minmax(0,1.5fr); gap:24px; align-items:center; margin-top:14px; padding:20px 24px; border:1px solid var(--line); border-radius:18px; background:rgba(255,253,249,.82); box-shadow:var(--shadow-sm) }
+.purpose-lead h2 { margin-top:5px; font-size:20px }
+.purpose-lead p:not(.drop-kicker) { margin-top:7px; font-size:14px; line-height:1.6 }
+.purpose-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px }
+.purpose-grid>div { min-height:108px; padding:14px; border:1px solid rgba(22,90,70,.13); border-radius:13px; background:linear-gradient(145deg,#f4faf3,#fffdf9); display:flex; flex-direction:column; align-items:flex-start; gap:3px }
+.purpose-grid b { color:var(--green); font-size:12px; letter-spacing:.08em }
+.purpose-grid strong { font-size:15px }
+.purpose-grid span { color:var(--quiet); font-size:12.5px; line-height:1.45 }
 #prints { display:flex; flex-shrink:0; justify-content:flex-end; width:210px; min-height:130px; margin-inline:0 8px; user-select:none; position:relative; z-index:1 }
 #prints:empty { display:none }
 #prints img:only-child { transform:none }
@@ -178,6 +186,11 @@ footer a { display:inline-block; padding:8px 0 }
   nav button { font-size:13px; padding:8px }
   .intro { padding:24px 0 20px }
   .intro p { font-size:14px }
+  .purpose { grid-template-columns:1fr; gap:14px; padding:16px }
+  .purpose-lead h2 { font-size:18px }
+  .purpose-grid { gap:7px }
+  .purpose-grid>div { min-height:112px; padding:11px }
+  .purpose-grid span { font-size:12px }
   #prints { display:none }
   .drop { padding:16px; gap:14px }
   .drop .actions { width:100%; gap:8px }

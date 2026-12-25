@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Printset｜数字画上架检查",
+  "short_name": "Printset",
+  "version": "1.0.0",
+  "description": "在浏览器中检查数字画套装的漏图、重复文件和像素不足，并按比例生成交付 ZIP。",
+  "action": {
+    "default_title": "打开 Printset",
+    "default_popup": "popup.html"
+  },
+  "icons": {
+    "192": "icon-192.png",
+    "512": "icon-512.png"
+  }
+}

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'; style-src 'sha256-HsIIlQLReeautib9uTcC8tuJNxadY3KStaqpt1TTBe8='; script-src 'sha256-fpD9gbCEKI3UBu9wznnMchwTuGDi89nS8EJh+//4z1c=' 'sha256-eoQyrGnWC1uvGapBSJrnSm276pi/iCtsOqv75MbCvZ4=' 'sha256-dEL/5W90+FQXOiM8v+pNvJAWYJx7pepoC7ARNfWiA7c=' 'sha256-2MtpJ9X/C+a4pyHatJgje0OtPRoiZMXXtanUFlpYbV0=' 'sha256-2sivcTTcV5AUz6doVHdk2An0IS/jVp4qJEsuHpFXa+M=' 'sha256-E0B8jRH9AnPWhireOE4oLkbkvhc2jFSU6TLLbxSb6hQ=' 'sha256-L5wFjQQWsq+3wxMcDIf7N7e0GnCLv3jjCfuTN1PizSU=' 'sha256-grRXncBt3yfSD8NyxkY2y8I2FCoaaGfRNY2wmuYZjiM='; img-src blob: data: 'self'; worker-src 'self'; manifest-src 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'; style-src 'sha256-XxexS2lOyZzc05WLoDQifB3D/TXYNDR0wi6fGlrrwxQ='; script-src 'sha256-fpD9gbCEKI3UBu9wznnMchwTuGDi89nS8EJh+//4z1c=' 'sha256-eoQyrGnWC1uvGapBSJrnSm276pi/iCtsOqv75MbCvZ4=' 'sha256-dEL/5W90+FQXOiM8v+pNvJAWYJx7pepoC7ARNfWiA7c=' 'sha256-2MtpJ9X/C+a4pyHatJgje0OtPRoiZMXXtanUFlpYbV0=' 'sha256-2sivcTTcV5AUz6doVHdk2An0IS/jVp4qJEsuHpFXa+M=' 'sha256-E0B8jRH9AnPWhireOE4oLkbkvhc2jFSU6TLLbxSb6hQ=' 'sha256-L5wFjQQWsq+3wxMcDIf7N7e0GnCLv3jjCfuTN1PizSU=' 'sha256-grRXncBt3yfSD8NyxkY2y8I2FCoaaGfRNY2wmuYZjiM='; img-src blob: data: 'self'; worker-src 'self'; manifest-src 'self'">
   <meta name="description" content="Check printable wall art sets for missing sizes, duplicate files and low resolution. Pack original JPGs and PNGs by ratio in your browser.">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#164e3a">
@@ -86,6 +86,14 @@ p { color:var(--quiet); overflow-wrap:anywhere }
 .hero-meta { margin-top:28px; display:flex; align-items:center; gap:9px; flex-wrap:wrap }
 .hero-meta>span { display:inline-flex; align-items:center; gap:8px; padding:7px 10px; border:1px solid rgba(22,90,70,.16); border-radius:99px; background:rgba(255,255,255,.62); color:var(--quiet); font-size:12px }
 .hero-meta b { color:var(--green); font-size:11px }
+.purpose { display:grid; grid-template-columns:minmax(250px,.9fr) minmax(0,1.5fr); gap:24px; align-items:center; margin-top:14px; padding:20px 24px; border:1px solid var(--line); border-radius:18px; background:rgba(255,253,249,.82); box-shadow:var(--shadow-sm) }
+.purpose-lead h2 { margin-top:5px; font-size:20px }
+.purpose-lead p:not(.drop-kicker) { margin-top:7px; font-size:14px; line-height:1.6 }
+.purpose-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px }
+.purpose-grid>div { min-height:108px; padding:14px; border:1px solid rgba(22,90,70,.13); border-radius:13px; background:linear-gradient(145deg,#f4faf3,#fffdf9); display:flex; flex-direction:column; align-items:flex-start; gap:3px }
+.purpose-grid b { color:var(--green); font-size:12px; letter-spacing:.08em }
+.purpose-grid strong { font-size:15px }
+.purpose-grid span { color:var(--quiet); font-size:12.5px; line-height:1.45 }
 #prints { display:flex; flex-shrink:0; justify-content:flex-end; width:210px; min-height:130px; margin-inline:0 8px; user-select:none; position:relative; z-index:1 }
 #prints:empty { display:none }
 #prints img:only-child { transform:none }
@@ -191,6 +199,11 @@ footer a { display:inline-block; padding:8px 0 }
   nav button { font-size:13px; padding:8px }
   .intro { padding:24px 0 20px }
   .intro p { font-size:14px }
+  .purpose { grid-template-columns:1fr; gap:14px; padding:16px }
+  .purpose-lead h2 { font-size:18px }
+  .purpose-grid { gap:7px }
+  .purpose-grid>div { min-height:112px; padding:11px }
+  .purpose-grid span { font-size:12px }
   #prints { display:none }
   .drop { padding:16px; gap:14px }
   .drop .actions { width:100%; gap:8px }
@@ -242,6 +255,18 @@ footer a { display:inline-block; padding:8px 0 }
         </div>
       </div>
       <div id="prints" aria-hidden="true"></div>
+    </section>
+    <section class="purpose" aria-labelledby="purpose-title">
+      <div class="purpose-lead">
+        <p class="drop-kicker" data-z="它是做什么的" data-e="What Printset does"></p>
+        <h2 id="purpose-title" data-z="把上架前的文件核对变成一个清晰流程" data-e="Turn pre-listing file checks into one clear flow"></h2>
+        <p data-z="如果你卖数字画，通常要为每幅作品准备多种打印比例。Printset 会在交付前替你数一遍、查一遍、打包一遍。" data-e="If you sell digital wall art, each artwork usually needs several print ratios. Printset counts, checks and packages the set before delivery."></p>
+      </div>
+      <div class="purpose-grid">
+        <div><b>01</b><strong data-z="找漏图" data-e="Find missing files"></strong><span data-z="确认每幅作品的每种比例都在。" data-e="Confirm every artwork has every promised ratio."></span></div>
+        <div><b>02</b><strong data-z="查问题" data-e="Catch risky files"></strong><span data-z="识别重复文件和像素不足。" data-e="Flag identical copies and undersized images."></span></div>
+        <div><b>03</b><strong data-z="做交付包" data-e="Make delivery ZIPs"></strong><span data-z="按比例生成可上传的 ZIP。" data-e="Create one upload-ready ZIP per ratio."></span></div>
+      </div>
     </section>
     <section class="drop" id="drop" aria-labelledby="drop-title">
       <div>

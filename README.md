@@ -2,7 +2,15 @@
 
 Check a printable wall art set in your browser. Printset compares every artwork with the expected print ratios, catches exact duplicates and checks the final ZIP sizes before you download. Original JPGs and PNGs stay on your device.
 
+## What this tool is for
+
+Printset is a pre-listing check for digital wall art sellers. If one product contains three artworks and five promised print ratios, you need 15 correctly prepared files. Printset finds a missing ratio, a byte-identical duplicate or a file that is too small, then creates one delivery ZIP per ratio after the set passes.
+
+It does not crop or upscale images, upload to Etsy, or replace a design editor. Finish your artwork exports first, then use Printset as the final delivery check.
+
 **[Open Printset](https://ayuxinyi.github.io/printset-beta/?lang=en)** · [中文界面](https://ayuxinyi.github.io/printset-beta/?lang=zh) · [Download the offline edition](https://github.com/ayuxinyi/printset-beta/releases/latest/download/Printset-Offline.zip)
+
+**[Download the Chrome extension package](dist/Printset-Chrome-Extension.zip)** · [Chrome extension installation guide](docs/CHROME-EXTENSION.md)
 
 ## Try it in one minute
 
