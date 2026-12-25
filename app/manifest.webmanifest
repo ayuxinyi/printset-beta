@@ -1,0 +1,11 @@
+{
+  "name": "Printset | Digital art bundle checker",
+  "short_name": "Printset",
+  "description": "Check digital-art bundle files locally and export upload-ready ZIPs.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8f8f3",
+  "theme_color": "#164e3a",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

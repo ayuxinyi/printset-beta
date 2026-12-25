@@ -14,6 +14,9 @@ checks = {
     "local_limits": "150 MB" in text and "20 MB" in text,
     "language_switch": 'id="lang"' in text and "localize()" in text,
     "file_input": 'type="file"' in text and 'accept=".jpg,.jpeg,.png"' in text,
+    "manifest": "manifest.webmanifest" in text,
+    "service_worker_registration": "serviceWorker.register" in text,
+    "privacy_page": (root / "privacy.html").exists(),
     "no_external_runtime": "https://" not in text.split("<script", 1)[0],
 }
 failed = [name for name, passed in checks.items() if not passed]
