@@ -10,7 +10,7 @@ It does not crop or upscale images, upload to Etsy, or replace a design editor. 
 
 **[Open Printset](https://ayuxinyi.github.io/printset-beta/?lang=en)** · [中文界面](https://ayuxinyi.github.io/printset-beta/?lang=zh) · [Download the offline edition](https://github.com/ayuxinyi/printset-beta/releases/latest/download/Printset-Offline.zip)
 
-**[Download the Chrome extension package](dist/Printset-Chrome-Extension.zip)** · [Chrome extension installation guide](docs/CHROME-EXTENSION.md)
+**[Download the Chrome extension package](https://github.com/ayuxinyi/printset-beta/raw/main/docs/Printset-Chrome-Extension.zip)** · [Chrome extension installation guide](docs/CHROME-EXTENSION.md)
 
 ## Try it in one minute
 
