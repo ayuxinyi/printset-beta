@@ -12,5 +12,8 @@ Use these steps for final browser acceptance.
 6. Check 50 and 51 images, the 150 MB total, and a final stored ZIP of exactly 20,000,000 bytes. An extra byte should block export even before a download is attempted.
 7. Switch languages and inspect keyboard navigation and small viewports. Check the privacy page. Disable the network after the worker is active. Reload and export both a sample and a custom set. Open the privacy page and the index.html alias offline.
 8. Extract the actual release archive. Open Printset.html directly, import the 15 practice images and repeat the core workflow. No browser extension, account, installer or server is needed.
+9. Fix the sample one highlighted cell at a time. Expect 13, 14 and 15 passes. Only the last step enables download. Escape must return keyboard focus to the originating cell. Try the same repairs with an imported set in the background and restore that set.
+10. Click a missing slot in an imported set. Cancel, try the wrong aspect ratio, then choose the correct one. Verify that only the intended slot is filled. Open a cell with multiple files, select an individual filename and confirm its editor receives focus.
+11. Compare the extension/ folder of the manual ZIP to the store ZIP. Check the store manifest at its root. Loading the extracted workbench as a file tests the page only. In a separate, authorized Chrome installation, load the unpacked extension and verify that the toolbar opens a local extension tab offline. The Node test uses a simulated Chrome API, not an installed extension.
 
 An emulated viewport is not physical mobile hardware. A successful ZIP check does not demonstrate marketplace acceptance.
