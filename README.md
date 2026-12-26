@@ -6,15 +6,17 @@ Check a printable wall art set in your browser. Printset compares every artwork 
 
 **[Download the Chrome extension package](https://github.com/ayuxinyi/printset-beta/raw/main/docs/Printset-Chrome-Extension.zip)** · [Chrome extension installation guide](docs/CHROME-EXTENSION.md)
 
-Version 1.1 includes the complete workspace in the Chrome extension. Load the unpacked extension in Developer mode, then click its toolbar icon. It works offline and requests no site permissions. The download is a manual installation package.
+Version 1.2 opens with a blank drop area. Check your files or try the optional practice set. The Chrome extension includes the full workspace. Load the unpacked extension in Developer mode, then click its toolbar icon. It works offline and requests no site permissions. The download is a manual installation package.
 
-![Printset comparison table with three highlighted sample issues](docs/workspace.png)
+![Printset image picker with three sample prints](docs/start.png)
 
 ## Try it in one minute
 
-1. The opening sample intentionally has three problems. Dune is missing a size, one Tide export is too small, and one Mesa image is a renamed copy.
-2. Select each highlighted cell to fix the practice files one at a time, or choose **Load corrected sample**. All 15 positions should pass. The five sizes below the table include the guides and ZIP overhead.
+1. Select **Try a sample**. The practice set has three problems. Dune is missing a size, one Tide export is too small, and one Mesa image is a renamed copy.
+2. Use each issue’s action to add a file, replace it or compare duplicates. Or choose **Fix all sample issues**. All 15 positions should pass. Each ZIP size includes its guide and archive overhead.
 3. Choose **Download sample** and extract the outer ZIP once. Each inner ZIP has three originals and a printing guide.
+
+![Three sample issues and their actions](docs/workspace.png)
 
 ## Check your own listing
 
@@ -22,7 +24,7 @@ Prepare five cropped files per artwork. Use a common prefix. For example, one co
 
 Choose the count you actually intend to sell. Auto detection cannot detect an entirely missing artwork. Select the resolution and print sizes you promise your buyer. The first three ratios are 2:3, 3:4 and 4:5. Pick any pair of 11:14, ISO A, 5:7 and square for the last two.
 
-Click a file in the table to edit its group or replace just that image. Click **Missing** to fill one slot with the selected artwork and ratio, or drop several images at once. Save the checklist for your own records. When the set passes, extract the downloaded bundle once and check each inner ZIP before uploading it to your marketplace.
+Use **Add image** to fill one missing size or drop several images anywhere on the page. Choose **Manage files** to correct grouping. Open **All print ratios** to inspect individual files. When a complete set of sizes has inconsistent names, you can group the files together and undo that change. Save the checklist for your own records. When the set passes, extract the downloaded bundle once and check each inner ZIP before uploading it to your marketplace.
 
 | Limit | How it works |
 | --- | --- |
@@ -39,9 +41,9 @@ A supported browser can cache the site after the initial load. Alternatively ext
 
 ## 中文快速上手
 
-适合出售可打印数字画的创作者。三幅画各有五种打印比例，需要准备 15 张图。点示例里标出的三个问题逐个修复，或点“换成完整示例”试下载。处理自己的图片时，按商品承诺选择作品数、打印精度、尺寸和比例。点漏图格子可以直接补到对应作品，也可以批量追加、单张替换或调整分组。下载后只解压外层一次，上传前请检查各个内包。详见[中英文操作指南](docs/START.txt)。
+适合出售可打印数字画的创作者。三幅画各有五种打印比例，需要准备 15 张图。点“试用示例”逐项处理，或点“修复全部示例”试下载。处理自己的图片时，按商品承诺选择作品数、打印精度、尺寸和比例。漏图可以直接补到对应作品，也可以批量追加、单张替换或并排比对重复文件。点“管理文件”调整分组。下载后只解压外层一次，上传前请检查各个内包。详见[中英文操作指南](docs/START.txt)。
 
-Chrome 1.1 版已内置整个工作台，点击工具栏图标即可在本地打开，不用联网。使用[开发者模式安装说明](docs/CHROME-EXTENSION.md)手动加载。1.0 版本的网页入口仍可继续使用。
+Chrome 1.2 版已内置整个工作台，点击工具栏图标即可在本地打开，不用联网。使用[开发者模式安装说明](docs/CHROME-EXTENSION.md)手动加载。1.0 版本的网页入口仍可继续使用。
 
 ## Build and verify
 

@@ -1,13 +1,18 @@
-# Printset 1.1.0
+# Printset 1.2.0
 
 [打开中文版](https://ayuxinyi.github.io/printset-beta/?lang=zh) · [Open Printset](https://ayuxinyi.github.io/printset-beta/?lang=en) · [Chrome 安装说明](https://github.com/ayuxinyi/printset-beta/blob/main/docs/CHROME-EXTENSION.md)
 
-给数字画卖家检查整套打印文件。每行是一幅画，每列是一种比例。可以直接点问题格子补图、替换或核对分组。手机也能并排查看五种比例。
+选择裁好的数字画，自动检查漏图、打印比例、分辨率和重复文件。全部通过后，下载按比例整理的 5 个 ZIP。
 
-- **Printset-Chrome-Extension.zip** 内置完整工作台。解压后在 Chrome 开发者模式下加载 extension 文件夹。点击图标打开本地标签页，无需联网。1.0 用户请手动更新。
-- **Printset-Offline.zip** 含 Printset.html、双语说明和 15 张练习图。完整解压后双击 HTML 即可使用。
-- 先试着单独修复三个示例问题，或点“换成完整示例”。下载的总包解压一次，里面是五个按比例打包的 ZIP 和各自的英文打印说明。
+- 打开页面即可选图。也可以点“试用示例”，用三幅新画稿练习补图、换图和比对。
+- 问题和处理按钮放在同一行，重复文件可以并排查看。完整对照表和打印设置按需展开。
+- 选错比例组合或同一幅画被分成多个组时，可以检查建议再决定是否应用。
+- 图片只在当前标签页处理，刷新前请保存下载。解压总包一次，每个内包都有原图和英文打印说明。
 
-The new comparison table keeps all five ratios in view on small screens. Open any cell to inspect the actual file and required print size. Add an image to a missing slot, replace one file or correct a group. The sample lets you fix three issues individually.
+**Printset-Offline.zip** 包含独立 HTML、双语指南和 15 张练习图。**Printset-Chrome-Extension.zip** 是手动安装包，解压后在开发者模式加载 extension 文件夹。旧版扩展需要手动更新。
 
-Choose the **Chrome extension** for a local toolbar workspace, or the **offline ZIP** for a standalone HTML file and 15 practice images. The Chrome download is a developer-mode package. Images stay on the device and retain their original metadata. Review them before delivery. The .sha256 files are optional integrity checks.
+## English
+
+Choose cropped JPGs or PNGs to check a printable art set. Try the optional sample, fix missing or undersized files directly, and compare exact duplicates side by side. Open Print settings to see the pixel minimum for each size. Once all checks pass, download and unzip the bundle once to get five ZIPs grouped by ratio.
+
+The offline edition includes a standalone HTML file, bilingual instructions and 15 practice images. The extension opens a local workspace from the toolbar after manual installation. Originals and metadata stay intact. Review the files before sharing. The SHA-256 files are optional integrity checks.
