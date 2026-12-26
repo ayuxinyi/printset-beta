@@ -6,124 +6,156 @@
   <meta http-equiv="Content-Security-Policy" content="@@POLICY@@">
   <meta name="description" content="Check printable wall art sets for missing sizes, duplicate files and low resolution. Pack original JPGs and PNGs by ratio in your browser.">
   <meta name="referrer" content="no-referrer">
-  <meta name="theme-color" content="#164e3a">
+  <meta name="theme-color" content="#3456df">
 @@WEB_LINKS@@
   <title>@@NAME@@ | Printable wall art checker</title>
   @@STYLES@@
 </head>
 <body>
   <noscript>Printset needs JavaScript to check your files on this device. 请启用 JavaScript 在本机检查图片。</noscript>
-  <header>
+  <svg class="symbols" aria-hidden="true" width="0" height="0">
+    <symbol id="i-images" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.65"/><path d="m4 18 5-5 3 3 4.5-5 4.5 4.5"/></symbol>
+    <symbol id="i-guide" viewBox="0 0 24 24"><path d="M12 6c-2.7-2-6.2-2.6-10-1v14c3.8-1.6 7.3-1 10 1 2.7-2 6.2-2.6 10-1V5c-3.8-1.6-7.3-1-10 1Zm0 0v14"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="11" rx="2.5"/><path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3M12 14v3"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M10 4v16"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M11 6h10m-10 6h10m-10 6h10M3 6l1.5 1.5 3-3M3 12l1.5 1.5 3-3M3 18l1.5 1.5 3-3"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm8 0v6h5M8 2v2h2v2H8v2h2v2H8m0 3h3v3H8z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></symbol>
+    <symbol id="i-issue" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path d="M12 7.5V13m0 3v.3"/></symbol>
+  </svg>
+  <header><div class="bar">
     <div class="brand"><img src="@@ICON@@" width="32" height="32" alt="">@@NAME@@</div>
     <nav aria-label="Printset">
-      <span id="connection"></span>
-      <button type="button" id="help" class="text" data-z="使用指南" data-e="Quick guide">Quick guide</button>
-      <button type="button" id="lang" lang="zh-CN">中文</button>
+      <button id="help" class="text" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-guide"/></svg><span data-z="使用指南" data-e="Quick guide"></span></button>
+      <button id="lang" class="text"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg><span lang="zh-CN">中文</span></button>
     </nav>
-  </header>
-  <main>
-    <div class="intro">
-      <h1 id="title" data-z="数字画上架检查" data-e="Printable art checker">Printable art checker</h1>
-      <p data-z="检查每幅画的 5 种打印比例，找出漏图、重复文件和像素不足的图片。通过后按比例打包。" data-e="Check five ratios per artwork for missing, duplicate or undersized files. Download one ZIP per ratio."></p>
+  </div></header>
+  <main aria-busy="false" class="empty">
+    <div class="intro" id="intro">
+      <h1 id="title" data-z="检查并打包你的数字画" data-e="Check and pack your printable art">Check and pack your printable art</h1>
+      <p><span data-z="找出漏图、比例错误、像素不足和重复文件，" data-e="Spot missing sizes, wrong ratios, low resolution and duplicates."></span> <span data-z="按打印比例生成 5 个 ZIP。" data-e="Get one ZIP for each of five print ratios."></span></p>
     </div>
-    <div class="workspace">
-    <aside>
-    <section class="drop" id="drop" aria-labelledby="drop-title">
-      <div id="prints" aria-hidden="true"></div>
-      <h2 id="drop-title" data-z="拖入裁好的 JPG 或 PNG" data-e="Drop cropped JPGs or PNGs"></h2>
-      <p id="limits" data-z="最多 50 张，合计 150 MB" data-e="Up to 50 files, 150 MB total"></p>
+    <section id="drop" aria-labelledby="drop-title">
+      <div id="prints" aria-hidden="true">
+        <img src="@@POPPIES@@" width="432" height="576" alt="">
+        <img id="coast" src="@@RIVIERA@@" width="432" height="576" alt="">
+        <img src="@@ALPINE@@" width="432" height="576" alt="">
+      </div>
+      <div class="start-copy">
+        <h2 id="drop-title"><span class="drag-copy" data-z="把裁好的图片拖到这里" data-e="Drop your cropped images here"></span><span class="touch-copy" data-z="选择裁好的图片" data-e="Choose your cropped images"></span></h2>
+        <p id="limits"><span data-z="JPG 或 PNG，最多 50 张，共 150 MB" data-e="JPG or PNG, up to 50 files and 150 MB total"></span><span class="local-note"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span data-z="图片留在本机" data-e="Files stay on your device"></span></span></p>
+      </div>
+      <div class="set-name" hidden>
+        <h1 id="h" tabindex="-1"></h1>
+        <p id="s" aria-live="polite"></p>
+      </div>
       <div class="actions">
-        <button id="add" class="primary" data-z="追加图片" data-e="Add files" hidden></button>
-        <button id="pick" class="primary" aria-describedby="names" data-z="选择图片" data-e="Choose images">Choose images</button>
-        <button id="clear" class="text" data-z="清空" data-e="Clear"></button>
+        <button id="add" hidden><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span data-z="追加图片" data-e="Add files"></span></button>
+        <button id="pick" class="primary" aria-describedby="limits"><svg class="icon" aria-hidden="true"><use href="#i-images"/></svg><span data-z="选择图片" data-e="Choose images"></span></button>
+        <button id="demo" class="text"><span data-z="试用示例" data-e="Try a sample"></span><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
+        <button id="manage" aria-controls="edit" hidden data-z="管理文件" data-e="Manage files"></button>
       </div>
       <input id="files" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" multiple hidden>
     </section>
     <p id="notice" role="status" aria-live="polite"></p>
-    <p id="names"><span data-z="同一幅画用相同的文件名前缀" data-e="Use the same prefix for each artwork"></span><span class="example-names">Dune_2x3.jpg · Dune_3x4.jpg</span></p>
-    <details id="settings" open>
-      <summary><span data-z="打印设置" data-e="Print settings"></span><span id="settingSummary"></span></summary>
-    <div id="inputs">
-      <label><span data-z="作品数" data-e="Artworks"></span><select id="count"><option value="0" data-z="自动" data-e="Auto"></option></select></label>
-      <label><span data-z="精度 (PPI)" data-e="PPI"></span><select id="ppi"><option>150</option><option>200</option><option>240</option><option>300</option></select></label>
-      <label><span data-z="打印尺寸" data-e="Print sizes"></span><select id="tier">
-        <option value="0" data-z="小幅" data-e="Small"></option>
-        <option value="1" data-z="标准" data-e="Standard" selected></option>
-        <option value="2" data-z="大幅" data-e="Large"></option>
-      </select></label>
-      <label><span data-z="后两种比例" data-e="Last two ratios"></span><select id="last"></select></label>
-
+    <div id="names">
+      <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+      <p><span data-z="每幅画准备 5 种比例，文件名用同一前缀，例如" data-e="Use the same name for all five sizes, like"></span> <code>Coast_2x3.jpg</code> <span data-z="和" data-e="and"></span> <code>Coast_3x4.jpg</code></p>
     </div>
-    <p id="countHint" class="hint" hidden></p>
+    <details id="settings">
+      <summary><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg><span data-z="打印设置" data-e="Print settings"></span><span id="settingSummary"></span><svg class="icon chevron" aria-hidden="true"><use href="#i-down"/></svg></summary>
+      <div class="settings-body">
+        <div id="inputs">
+          <label><span data-z="作品数量" data-e="Artworks"></span><select id="count"><option value="0" data-z="自动识别" data-e="Auto-detect"></option></select></label>
+          <label><span data-z="打印尺寸" data-e="Print sizes"></span><select id="tier">
+            <option value="0" data-z="小幅" data-e="Small"></option>
+            <option value="1" data-z="标准" data-e="Standard" selected></option>
+            <option value="2" data-z="大幅" data-e="Large"></option>
+          </select></label>
+          <label><span data-z="打印精度" data-e="Resolution"></span><select id="ppi"><option value="150">150 PPI</option><option value="200">200 PPI</option><option value="240">240 PPI</option><option value="300">300 PPI</option></select></label>
+          <label><span data-z="第 4、5 种比例" data-e="Ratios 4 and 5"></span><select id="last"></select></label>
+        </div>
+        <p id="countHint" class="hint" hidden></p>
+        <div id="specs"></div>
+        <div class="setting-end">
+          <span class="hint" data-z="按你提供的打印尺寸计算最低像素，横竖图均可。" data-e="Pixel minimums use your print sizes and work in either orientation."></span>
+          <button id="settingsDone" data-z="完成" data-e="Done"></button>
+        </div>
+      </div>
     </details>
-    </aside>
-    <div class="results">
 @@OPTIONS@@
-    <div class="frame">
+    <section id="results" hidden aria-labelledby="h">
       <div class="boardhead">
-        <div>
-          <h2 id="h" tabindex="-1"></h2>
-          <p id="s" aria-live="polite"></p>
+        <div class="outcome">
+          <svg class="icon" aria-hidden="true"><use href="#i-issue"/></svg>
+          <div><h2 id="outcome-title" tabindex="-1"></h2><p id="reason"></p></div>
         </div>
-        <div class="actions">
-          <button id="demo" data-z="查看问题示例" data-e="Try a sample"></button>
-          <button id="fix" data-z="换成完整示例" data-e="Load corrected sample" hidden></button>
-          <button id="manage" data-z="调整分组" data-e="Edit groups" aria-controls="edit" hidden></button>
+        <button id="fix" class="primary" hidden data-z="修复全部示例" data-e="Fix all sample issues"></button>
+        <button id="export" class="primary" hidden aria-describedby="reason" disabled><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span data-z="下载交付包" data-e="Download bundle"></span></button>
+      </div>
+      <p id="saved" role="status" aria-live="polite"></p>
+      <section id="issues" aria-live="polite"></section>
+      <details id="comparison">
+        <summary><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg><span id="compare-label" data-z="全部比例对照表" data-e="All print ratios"></span><span id="score"></span><svg class="icon chevron" aria-hidden="true"><use href="#i-down"/></svg></summary>
+        <div class="wrap" role="region" aria-labelledby="compare-label" tabindex="0">
+          <table id="grid" hidden></table><p id="none" hidden></p>
         </div>
-      </div>
-      <div class="wrap" role="region" aria-labelledby="h" tabindex="0">
-        <table id="grid" hidden></table>
-        <p id="none" hidden></p>
-      </div>
-      <section class="issues" id="issues" aria-live="polite" hidden></section>
-    <div class="below">
-      <div>
-        <p id="reason"></p>
-        <p id="saved" role="status" aria-live="polite"></p>
-      </div>
-      <div class="actions">
-      <button id="log" class="text" data-z="保存检查清单" data-e="Save checklist"></button>
-      <button id="export" class="primary" aria-describedby="reason" disabled data-z="下载交付包" data-e="Download bundle"></button>
-    </div>
-    </div>
-    </div>
-    </div>
+      </details>
+    </section>
+    <div id="after" class="actions" hidden>
+      <button id="log" class="text"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg><span data-z="保存检查清单" data-e="Save checklist"></span></button>
+      <button id="try" class="text" data-z="试用示例" data-e="Try a sample"></button>
+      <button id="clear" class="text" data-z="清空图片" data-e="Clear files"></button>
     </div>
     <details id="edit" hidden>
-      <summary data-z="核对文件名和分组" data-e="Review filenames and grouping"></summary>
-      <p data-z="一行代表一个文件。同一幅画使用相同的作品名，调整这里的内容不会改动磁盘原件。" data-e="Each row is one file. Give all sizes of an artwork the same name. Edits here leave your originals untouched."></p>
-      <div id="list"></div>
-    </details>
-    <details id="guide">
-      <summary data-z="使用指南与检查规则" data-e="Quick guide and checks"></summary>
-      <ol>
-        <li data-z="先用示例练习。点标出问题的格子，逐张换好示例图，或点“换成完整示例”直接试打包。导入自己的图片后，示例会自动移开。" data-e="Open each highlighted cell to fix the sample one file at a time, or load the corrected sample to try a download. Your first import replaces the sample."></li>
-        <li data-z="在“打印设置”中选择作品数、打印尺寸和精度。3 幅画各 5 种比例就需要 15 张图。自动计数无法发现整幅作品漏选。" data-e="Match the count, print sizes and PPI to your listing. Three artworks in five sizes need 15 files. Auto count can miss a whole artwork."></li>
-        <li data-z="比例取短边除以长边，横竖图都可以。尺寸乘以每英寸像素数（PPI）后四舍五入。比例允许 0.6% 误差。" data-e="Both orientations work. We divide the short side by the long side, allow 0.6% ratio error and round size in inches × pixels per inch (PPI)."></li>
-        <li data-z="点格子可以查看文件、补图或替换。补图时请选对应作品的正确比例。需要一次补多张就用“追加图片”。只有内容完全相同的文件会标记为重复。" data-e="Select a cell to inspect a file, fill that slot or replace the image. Choose Add files to fill several gaps at once. Only byte-identical copies are flagged."></li>
-        <li data-z="下载后只解压外层一次。把里面各比例的 ZIP 分别上传。每包限 20,000,000 字节，含说明和 ZIP 自身开销。" data-e="Unzip the download once. Upload the inner ZIPs separately. Each must fit within 20,000,000 bytes including guides and archive overhead."></li>
-      </ol>
-      <p data-z="原图与元数据会保留，分享前请检查隐私、版权、构图与真实清晰度。这里不裁图、不放大，也不连接店铺。" data-e="Images keep their metadata. Review privacy, rights, crops and sharpness yourself. Printset does no cropping, upscaling or shop uploads."></p>
-    </details>
-    <details id="privacy">
-      <summary data-z="图片隐私与离线使用" data-e="Privacy and offline use"></summary>
-      <p data-z="图片和文件名只在本标签页中处理。刷新或关闭会清空工作内容。网页可缓存工具本身，浏览器会保留你保存的文件。" data-e="Files and names stay in this tab. Reloading or closing clears your work. The app itself can be cached. Files you download remain on your device."></p>
-      @@PRIVACY@@
+      <summary><span id="files-heading" data-z="文件与分组" data-e="Files and groups"></span><svg class="icon chevron" aria-hidden="true"><use href="#i-down"/></svg></summary>
+      <p data-z="同一幅画使用相同的作品名。修改后自动检查，原文件不会变动。" data-e="Use the same artwork name for all its sizes. Changes are checked automatically and leave the originals untouched."></p>
+      <div id="list" role="region" aria-labelledby="files-heading" tabindex="0"></div>
+      <div class="edit-end"><p id="edit-status" role="status"></p><button id="editDone" data-z="返回检查结果" data-e="Back to results"></button></div>
     </details>
   </main>
+  <div id="drop-overlay" hidden><svg class="icon" aria-hidden="true"><use href="#i-images"/></svg><span></span></div>
   <dialog id="preview" closedby="any" aria-labelledby="preview-title" aria-describedby="description">
-    <form method="dialog"><button id="close" type="submit" autofocus>×</button></form>
+    <form method="dialog"><button id="close" class="close" autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></form>
     <div id="proof"></div>
-    <div class="caption">
-      <h2 id="preview-title"></h2>
-      <div id="description"></div>
-      <div class="actions" id="tools"></div>
-    </div>
+    <div class="caption"><h2 id="preview-title"></h2><div id="description"></div><div class="actions" id="tools"></div></div>
+  </dialog>
+  <dialog id="guide" closedby="any" aria-labelledby="guide-title">
+    <form method="dialog"><button class="close" autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></form>
+    <h2 id="guide-title" data-z="如何准备数字画" data-e="Prepare your printable art"></h2>
+    <ol>
+      <li><b data-z="每幅画先导出 5 种比例" data-e="Export five sizes per artwork"></b><p data-z="先在绘图软件里裁好图片。同一幅画用相同的名字，加上比例或纸张尺寸。三幅画一共要准备 15 张图。" data-e="Crop your images first. Name each file after its artwork and ratio or paper size. Three artworks need 15 files."></p><p class="filenames">Coast_2x3.jpg  ·  Coast_3x4.jpg  ·  Coast_4x5.jpg  ·  Coast_11x14.jpg  ·  Coast_A3.jpg</p></li>
+      <li><b data-z="选图后自动检查" data-e="Choose images for an instant check"></b><p data-z="按商品承诺设置作品数、打印尺寸和精度。自动识别可能漏掉整幅作品。横竖图都可以，比例允许 0.6% 误差，最低像素按英寸乘以 PPI 后四舍五入。" data-e="Match the artwork count, print sizes and PPI to your listing. Auto-detection can miss a whole work. Both orientations are accepted, with a 0.6% ratio tolerance. Pixel targets use inches times PPI, rounded to the nearest pixel."></p></li>
+      <li><b data-z="补上漏图，替换不合格的文件" data-e="Fill gaps and replace problem files"></b><p data-z="点问题行查看详情，或直接补图、替换。识别错了可在“管理文件”里改分组。重复指文件内容完全相同。" data-e="Open an issue to see details, add missing files or replace one image. Fix grouping in Manage files. Only byte-identical copies count as duplicates."></p></li>
+      <li><b data-z="下载后解压一次" data-e="Download and unzip once"></b><p data-z="每种比例一个 ZIP，包含原图和打印说明。单包上限为 20,000,000 字节（20 MB），含说明和打包开销。请检查清晰度、版权和图片元数据，再分别上传到店铺。" data-e="Each ratio gets a ZIP with originals and a print guide. Each ZIP must fit within 20,000,000 bytes (20 MB) including overhead. Check sharpness, rights and metadata before uploading the ZIPs separately."></p></li>
+    </ol>
+    <p data-z="Printset 只检查和打包，不会裁图、放大或连接店铺。" data-e="Printset checks and packs files. It does not crop, upscale or connect to a store."></p>
+  </dialog>
+  <dialog id="privacy" closedby="any" aria-labelledby="privacy-title">
+    <form method="dialog"><button class="close" autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></form>
+    <h2 id="privacy-title" data-z="隐私与离线使用" data-e="Privacy and offline use"></h2>
+    <p data-z="图片和文件名只在当前标签页处理。刷新或关闭会清空工作内容，请提前保存下载。浏览器只缓存应用本身。" data-e="Files and names stay in this tab. Reloading or closing clears your work. Save your downloads first. Only the application itself can be cached."></p>
+    @@PRIVACY@@
+  </dialog>
+  <dialog id="confirm" aria-labelledby="clear-title">
+    <h2 id="clear-title" data-z="清空当前图片？" data-e="Clear this set?"></h2>
+    <p data-z="将移除本次分组和检查结果。电脑里的原图会保留。" data-e="This removes the current grouping and results. Original files stay on your device."></p>
+    <form method="dialog" class="actions"><button autofocus data-z="取消" data-e="Cancel"></button><button class="danger" value="clear" data-z="清空图片" data-e="Clear files"></button></form>
   </dialog>
   <footer>
-    <span>@@NAME@@ @@VERSION@@</span>
-    <span data-z="独立工具，与 Etsy 无关联。" data-e="Independent tool. Not affiliated with Etsy."></span>
+    <div class="foot-note"><span>@@NAME@@ @@VERSION@@</span><span data-z="独立工具，与 Etsy 无关联。" data-e="Independent tool. Not affiliated with Etsy."></span></div>
+    <div class="foot-links">
+      <button class="text" id="private" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span id="connection"></span></button>
 @@FOOTER@@
+    </div>
   </footer>
   @@SCRIPTS@@
 </body>

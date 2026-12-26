@@ -83,6 +83,9 @@ def bundle(portable=False, edition=None, *, extension=False):
         'ICON':'data:image/svg+xml;base64,' + base64.b64encode((ROOT / 'icon.svg').read_bytes()).decode(),
         'SCRIPTS':tags
     }
+    for name in ('poppies', 'riviera', 'alpine'):
+        image = (SRC / 'art' / (name + '.webp')).read_bytes()
+        replacements[name.upper()] = 'data:image/webp;base64,' + base64.b64encode(image).decode()
     return re.sub(r'@@([A-Z_]+)@@',lambda m:replacements[m[1]],load('template.html'))
 
 

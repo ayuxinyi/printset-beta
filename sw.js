@@ -1,7 +1,7 @@
 /* Only the static files of this exact installation belong to this cache. */
 const ROOT = self.registration.scope;
 const PREFIX = 'printset-shell:' + ROOT + ':';
-const CACHE = PREFIX + '1.1.0-2a6486a4f209';
+const CACHE = PREFIX + '1.2.0-15324f905e41';
 const SHELL = ['', 'manifest.webmanifest', 'privacy.html', 'icon.svg', 'icon-192.png', 'icon-512.png'];
 const absolute = file => new URL(file, ROOT).href;
 const files = new Set(SHELL.map(absolute));

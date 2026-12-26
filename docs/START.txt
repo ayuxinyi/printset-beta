@@ -1,51 +1,62 @@
-PRINTSET   /   Offline edition
-===============================
-Check a printable wall art set in your browser.
+PRINTSET 1.2   /   Offline edition
+==================================
+Check and package printable wall art, on your device.
 
-1. Extract the downloaded ZIP to a folder. Double-click Printset.html.
-   A current desktop browser is recommended. No installer or account is needed.
-2. The sample has three deliberate errors. Open a highlighted cell to fix one,
-   or choose “Load corrected sample” to see all 15 slots pass. Choose
-   “Download sample” to export the demonstration only.
-3. To practice the actual import, click “Choose images” and select the 15
-   files in Examples. Set Artworks to 3, Resolution to 150 PPI, Print sizes
-   to Standard and Last two ratios to 11×14 + ISO A. Review all thumbnails.
-4. Click “Download bundle”. Unzip the outer file once. It contains five
-   ZIPs grouped by aspect ratio, each with its own PRINT-GUIDE.txt.
-   Only the inner ZIPs are for upload. Review them before sharing.
+1. Extract the ZIP and open Printset.html in a browser. No sign-in is needed.
+2. Choose “Try a sample” to see three issues. Add the missing file, replace
+   the small one and compare the duplicates. Or choose “Fix all sample issues”.
+3. When 15 / 15 pass, choose “Download sample”. Unzip the download once to find
+   five ZIPs, each with three images and a PRINT-GUIDE.txt file.
+4. For a real import, choose “Exit sample” and select all 15 files in Examples.
+   The defaults are Standard, 150 PPI and 11:14 + ISO A for the last two ratios.
+   Try 300 PPI to see how the minimum pixel dimensions change.
 
 Your own set
 ------------
-Match the print sizes and resolution to what you promised buyers. Use five
-prepared JPGs or PNGs per artwork. Give them a common prefix, for example
-Dune_2x3.jpg, Dune_3x4.jpg, Dune_4x5.jpg, Dune_11x14.jpg and Dune_A3.jpg.
+Choose your prepared JPGs or PNGs. Give each artwork one filename prefix, e.g.
+Coast_2x3.jpg, Coast_3x4.jpg, Coast_4x5.jpg, Coast_11x14.jpg and Coast_A3.jpg.
+Open Print settings and match the sizes and resolution to your listing.
 Set the intended number of artworks to catch a completely missing work.
-Click a cell to review it. Use “Fill this slot” for one missing image or
-“Add files” for several. Use “Replace image” to swap an image or “Edit groups”
-to fix the names. “Replace all”
-starts a new set. “Save checklist” includes the original-to-export name map.
 
-Each original remains unchanged, including metadata. All checks run locally.
-A set can contain up to 50 images and 150 MB total. Each inner ZIP must fit
-within 20,000,000 bytes including its guide. Printset does no resizing.
-Exact copies are detected. Check composition, sharpness and rights yourself.
-The example files are for testing. Use your own artwork for your listings.
+Review issues first. Choose “Add image” for a missing size, “Replace” to swap
+one file or “Manage files” to correct a grouping. Open “All print ratios”
+to inspect any file. Use “Add files” to append and “Replace all” to start over.
+To try the sample without losing a set, choose “Try a sample” and come back
+with “Back to my files”. Reloading or closing the tab clears the working set.
+
+Once all checks pass, choose “Download bundle”. Unzip it once and review each
+inner ZIP before uploading it separately. “Save checklist” includes a mapping
+of original filenames to packaged filenames after a successful check.
+
+Checks run locally. Each set allows 50 files and 150 MB total. Each inner ZIP
+must fit within 20,000,000 bytes including the guide and archive overhead.
+Originals and metadata stay intact. Printset checks exact duplicates and does
+no cropping or upscaling. Check privacy, rights and sharpness before sharing.
+Use the examples for practice and your own art for listings.
 
 中文快速上手
 ------------
-1. 先把压缩包解压到一个文件夹，双击 Printset.html。建议用电脑浏览器打开。
-2. 示例有三个问题。点橙色格子逐个修复，或点“换成完整示例”让 15 项全部通过。
-3. 要练习导入，点“选择图片”，全选 Examples 中的 15 张图。作品数选 3，
-   打印精度选 150 PPI，打印尺寸选“标准”，后两种比例选 11×14 + ISO A。
-4. 点“下载交付包”。解压下载的总包一次，里面是五个按比例整理的 ZIP，
-   各含一份英文打印说明。请用自己的作品上架，并在上传前核对每个内包。
+1. 完整解压下载包，双击 Printset.html。无需联网或注册。
+2. 点“试用示例”，可以逐个补图、替换和比对，也可以选“修复全部示例”。
+3. 看到 15 / 15 通过后，下载示例包。解压一次，会得到 5 个按比例整理的 ZIP，
+   每包有 3 张原图和 1 份英文打印说明。
+4. 想练习真实导入，点“退出示例”，选择 Examples 里的全部 15 张图片。
+   默认使用标准尺寸、150 PPI，后两种比例为 11∶14 和 ISO A。
 
-实际使用时按商品承诺选尺寸、打印精度和作品数。自动计数无法发现整幅漏选。
-同一幅画使用相同的文件名前缀。点漏图格子选“补上这张图”可直接指定作品和比例。
-多张图用“追加图片”。图片有误时点对应格子再选“替换图片”。分组不对可修改作品名。
-选择“替换全部”会开始一套新图片。
-使用“保存检查清单”可保留原文件与导出文件名的对照。
+使用自己的图片
+--------------
+每幅画准备 5 种比例，先在绘图软件中裁好。用同一作品名作前缀，例如
+Coast_2x3.jpg、Coast_3x4.jpg、Coast_4x5.jpg、Coast_11x14.jpg 和 Coast_A3.jpg。
+选择 JPG、PNG 后自动检查。打开“打印设置”，按商品承诺选作品数量、尺寸和精度。
+手动指定数量可以发现整幅作品漏选。计数自动识别时，请自行核对总数。
 
-图片只在本机处理。每套最多 50 张、合计 150 MB，单个内包最多 20,000,000 字节，
-含打印说明和打包开销。不会裁图、压缩原图或自动上传。只识别内容完全相同的
-文件，图片元数据也会保留。使用前请自行确认画面、隐私和版权。
+点问题右侧的按钮可以补图、替换或比对。点“管理文件”可以调整分组，点“全部比例
+对照表”能检查任何一张图。追加多张图可直接拖入页面，整套重选用“替换全部”。
+临时试用示例后可点“回到我的图片”。刷新或关闭标签页会清空工作内容。
+
+全部通过后，点“下载交付包”，解压外层一次。核对各内包后再分别上传。
+“保存检查清单”会记录问题，通过后还会附原文件名和打包文件名的对照。
+
+所有处理只在本机完成。最多 50 张图片，合计 150 MB。每个内包最多 20,000,000 字节，
+含说明和打包开销。只识别内容完全相同的重复文件。工具不会裁图、压缩原图或上传，
+原图的元数据也会保留。请自行确认画质、隐私和版权。示例仅供练习，上架请用自己的作品。
