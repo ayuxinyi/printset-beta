@@ -42,6 +42,7 @@ function copyLanguage() {
   }
   $('lang').textContent = t('English','中文');
   $('lang').lang = t('en','zh-CN');
+  $('close').setAttribute('aria-label',t('关闭预览','Close preview'));
 }
 function statusName(type) {
   const names = {
@@ -65,18 +66,22 @@ function describe(issue) {
   }
   if (type === 'rawsize') return label(goal.code) + ' · ' + bytes(issue.size) +
     t('，原图合计已达 20 MB 上限，请先缩小文件。',' of images alone reaches the 20 MB limit. Use smaller files.');
-  const head = issue.group+' · '+label(goal.code)+' · '+statusName(type)+' · ';
+  const filename = type==='duplicate' ? item.file.name+' ' : '';
+  return issue.group+' · '+label(goal.code)+' · '+statusName(type)+' · '+filename+issueDetail(issue);
+}
+function issueDetail(issue) {
+  const {type, item, goal} = issue;
   const need = dim(goal.w,goal.h)+' px';
   switch (type) {
-    case 'missing': return head+t('补一张至少 '+need+' 的图片。','Add an image of at least '+need+'.');
-    case 'multiple': return head+t('同一位置有 '+issue.files.length+' 张图，请改分组或移除多余文件。','Reassign or remove extra files in this slot.');
-    case 'ratio': return head+item.file.name+t(' 实际为 ',' is ')+(item.actual ? label(item.actual) : dim(item.w,item.h)+' px')+t('，请核对文件名和裁切。','. Check the name and crop.');
-    case 'small': return head+dim(item.w,item.h)+' px'+t('，至少需要 '+need+'。','. Minimum '+need+'.');
-    case 'duplicate': return head+item.file.name+t(' 与 ',' is identical to ')+item.twin.file.name+t(' 内容完全相同。','.');
+    case 'missing': return t('补一张至少 '+need+' 的图片。','Add an image of at least '+need+'.');
+    case 'multiple': return t('同一位置有 '+issue.files.length+' 张图，请改分组或移除多余文件。','Reassign or remove extra files in this slot.');
+    case 'ratio': return item.file.name+t(' 实际为 ',' is ')+(item.actual ? label(item.actual) : dim(item.w,item.h)+' px')+t('，请核对文件名和裁切。','. Check the name and crop.');
+    case 'small': return dim(item.w,item.h)+' px'+t('，至少需要 '+need+'。','. Minimum '+need+'.');
+    case 'duplicate': return t('与 '+item.twin.file.name+' 内容完全相同。','Identical to '+item.twin.file.name+'.');
   }
 }
 function description(cell) {
-  if (!cell.item) return dim(cell.goal.w,cell.goal.h)+' px';
+  if (!cell.item) return '≥ '+dim(cell.goal.w,cell.goal.h);
   if (cell.files.length > 1) return cell.files.length + t(' 个文件',' files');
   return dim(cell.item.w,cell.item.h);
 }
@@ -106,26 +111,81 @@ function paintGrid(result, real) {
     heading.scope = 'row';
     const art = el('div',null,'art');
     if (row.cover) art.append(thumb(row.cover));
-    art.append(el('b',row.group));
+    const name = el('b',row.group);
+    name.title = row.group;
+    art.append(name);
     heading.append(art);
     tr.append(heading);
     for (const cell of row.cells) {
       const td = tr.insertCell();
       const goal = label(cell.goal.code)+' · '+cell.goal.caption;
       const info = statusName(cell.type)+' '+description(cell);
-      const actionName = cell.item ? t('核对文件 ','Review ')+cell.item.file.name : t('追加图片','Add image');
-      const action = () => cell.item ? focusEntry(cell.item) : choose('add');
-      const box = real ? button(null, action, [row.group,goal,info,actionName].join(', '),'cell') : el('div',null,'cell');
+      const name = [row.group,goal,info,cell.item?.file.name].filter(Boolean).join(', ');
+      const box = button(null,()=>previewCell(cell,real),name,'cell');
       td.className = cell.type === 'pass' ? 'pass' : 'fail';
-      box.dataset.label = goal;
+      box.setAttribute('aria-haspopup','dialog');
       box.title = cell.files.map(x=>x.file.name).join(' / ') || goal;
-      if (cell.item) box.append(thumb(cell.item.thumb));
       const meta = el('span');
-      meta.append(el('b',statusName(cell.type)),el('small',description(cell)));
+      const mark = el('b',cell.type === 'pass' ? null : statusName(cell.type));
+      if (cell.type !== 'pass') {
+        const short = {missing:t('漏图','Miss'), small:t('过小','Low'), duplicate:t('重复','Copy'),
+          multiple:t('多张','Multi'), ratio:t('比例','Ratio')};
+        mark.dataset.short = short[cell.type];
+      }
+      mark.setAttribute('aria-hidden','true');
+      meta.append(mark,el('small',description(cell)));
       box.append(meta);
       td.append(box);
     }
   }
+}
+function previewCell(cell, real) {
+  const dialog = $('preview');
+  const {item, goal, group} = cell;
+  const need = dim(goal.w,goal.h)+' px';
+  $('preview-title').textContent = group+' · '+label(goal.code)+' · '+statusName(cell.type);
+  $('proof').replaceChildren();
+  if (item && cell.type!=='multiple') {
+    const image = thumb(item.thumb);
+    image.alt = item.file.name;
+    $('proof').append(image);
+  }
+  $('proof').hidden = !$('proof').childElementCount;
+  const info = $('description');
+  info.replaceChildren();
+  if (cell.type==='multiple') {
+    for (const file of cell.files) info.append(button(file.file.name,()=>{dialog.close();focusEntry(file);},null,'file-choice'));
+  } else if (item) {
+    info.append(el('strong',item.file.name),el('span',description(cell)+' px · '+bytes(item.file.size)));
+  }
+  info.append(el('span',goal.caption+' · '+goal.ppi+' PPI · '+t('至少 ','Min. ')+need));
+  if (cell.type === 'missing') {
+    const suffix = goal.code==='ISO' ? goal.caption : goal.code;
+    info.append(el('span',t('建议文件名 ','Suggested filename ')+group+'_'+suffix+'.jpg','problem'));
+  } else if (cell.type === 'small') {
+    info.append(el('span',t('请换用更高分辨率的原图。','Use a higher-resolution original.'),'problem'));
+  } else if (cell.type !== 'pass') info.append(el('span',issueDetail(cell),'problem'));
+  const actions = $('tools');
+  actions.replaceChildren();
+  function action(name,run,style) {
+    actions.append(button(name,()=>{dialog.close();run();},null,style));
+  }
+  if (real && cell.type==='multiple') {
+    action(t('查看分组','Review groups'),()=>focusEntry(item),'primary');
+  } else if (real && item) {
+    action(t('调整分组','Edit group'),()=>focusEntry(item));
+    action(t('替换图片','Replace image'),()=>choose(state.items.indexOf(item)),'primary');
+  } else if (real) {
+    action(t('补上这张图','Fill this slot'),()=>choose(cell),'primary');
+  } else {
+    const repair = sampleReplacement(cell);
+    if (state.prior) action(t('回到我的图片','Back to my files'),restoreSet);
+    if (repair) action(cell.item ? t('换成正确示例图','Replace sample image') : t('补上示例图','Add missing sample'),repair,'primary');
+    else if (cell.type!=='pass') action(t('换成完整示例','Load corrected sample'),()=>$('fix').click(),'primary');
+    else if (!state.prior) action(t('选择自己的图片','Choose your images'),()=>choose('all'),'primary');
+  }
+  dialog.showModal();
+  dialog.scrollTop=0;
 }
 function paintResult(result, real) {
   const box = $('issues');
@@ -135,7 +195,7 @@ function paintResult(result, real) {
   const count = result.plans.length;
   const n = result.issues.length;
   if (result.ready) {
-    box.append(el('h2',t('检查通过，已核对 '+count+' 个 ZIP 的大小。','All checks passed. '+count+' ZIP sizes verified.')));
+    box.append(el('h2',t('检查通过，'+count+' 个 ZIP 均未超出 20 MB','All checks passed. '+count+' ZIPs within 20 MB each.')));
     const list = el('div',null,'pack-row');
     for (const plan of result.plans) {
       const item = el('span',label(plan.goal.code)+' · '+bytes(plan.size));
@@ -148,14 +208,26 @@ function paintResult(result, real) {
     box.append(el('h2',t(n+' 项需要处理',n+(n===1?' item to review':' items to review'))));
     const list = el('ol');
     if (n>4) list.tabIndex = 0;
-    result.issues.forEach(issue=>list.append(el('li',describe(issue))));
+    for (const issue of result.issues) {
+      const li = el('li');
+      const note = describe(issue);
+      if (issue.files) {
+        const link = button(null,()=>previewCell(issue,real),note,'issue-link slot-link');
+        link.setAttribute('aria-haspopup','dialog');
+        link.append(el('b',issue.group+' · '+label(issue.goal.code)),el('span',statusName(issue.type),'problem'),el('span',issueDetail(issue),'instruction'));
+        li.append(link);
+      }
+      else if (real && issue.item) li.append(button(note,()=>focusEntry(issue.item),null,'issue-link'));
+      else li.textContent = note;
+      list.append(li);
+    }
     box.append(list);
   }
   $('reason').textContent = result.ready ?
     t('只解压外层一次，再分别上传里面的 '+count+' 个 ZIP。','Unzip once, then upload the '+count+' inner ZIPs separately. ')+edition.guideNote() :
     !state.items.length ? t('先选择图片，每幅使用相同的比例组合。','Choose the same set of ratios for every artwork.') :
-    real ? t('点击表格中的文件可以定位并替换。处理完所有问题后即可下载。','Select a file in the table to fix it. Resolve all issues to download.') :
-      t('这是演示文件。选择自己的图片即可开始检查。','These are sample files. Choose your images to check your own set.');
+    real ? t('点问题项查看处理方法，全部通过后即可下载。','Select an issue for details. Resolve all issues to download.') :
+      t('点标出问题的格子，试着逐张修复。','Open a highlighted cell to fix the sample.');
 }
 function paintEditor(result) {
   const list = $('list');

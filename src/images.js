@@ -31,9 +31,10 @@ async function decodeImage(file) {
   }
 }
 
-function sampleFiles(correct) {
+function sampleFiles(correct, onlyName) {
   const files = [];
   for (const [name, ratio, small, original] of SAMPLES) {
+    if (onlyName && name+'_'+ratio+'.png' !== onlyName) continue;
     if (name === 'Tide' && ratio === '4x5' ? small === correct : small) continue;
     if (!correct && name === 'Dune' && ratio === '3x4') continue;
     const copy = !correct && name === 'Mesa' && ratio === '11x14';

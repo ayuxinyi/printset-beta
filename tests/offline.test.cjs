@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const code = fs.readFileSync(path.join(__dirname, '../sw.js'), 'utf8');
 const scope = 'https://example.org/printset/';
-async function boot() {
+async function boot(fetch = () => { throw Error('Offline'); }) {
   const events = {}, removed = [], loaded = [];
   const fake = {
     self: { registration: { scope }, addEventListener: (k, v) => { events[k] = v; },
@@ -16,7 +16,7 @@ async function boot() {
       delete: async k => removed.push(k),
       open: async () => ({ addAll: async list => loaded.push(...list.map(x => x.url)), match: async key => loaded.includes(key) && key })
     },
-    fetch: () => { throw Error('Offline'); }
+    fetch
   };
   vm.runInNewContext(code, fake);
   for (const name of ['install', 'activate']) {
@@ -24,13 +24,33 @@ async function boot() {
     events[name]({ waitUntil: p => { done = p; } });
     await done;
   }
-  const intercept = (url, opts) => {
+  const intercept = (url, opts, navigation = false) => {
     let result;
-    events.fetch({request: new Request(new URL(url, scope), opts), respondWith: v => { result = v; }});
+    const request = new Request(new URL(url, scope), opts);
+    // Only the browser can construct a navigation Request.
+    if (navigation) Object.defineProperty(request, 'mode', {value:'navigate'});
+    events.fetch({request, respondWith: v => { result = v; }});
     return result;
   };
   return {removed, loaded, intercept};
 }
+test('online navigation gets fresh HTML without replacing the approved offline copy',async()=>{
+  let network = 'online';
+  const {intercept} = await boot(async (request,options)=>{
+    assert.equal(options.cache,'no-cache');
+    if (network==='offline') throw Error('offline');
+    return new Response(request.url,{status:network==='online'?200:503});
+  });
+  const go = path=>intercept(path,undefined,true);
+  const fresh = await go('index.html?lang=zh');
+  assert.equal(await fresh.text(),scope+'index.html?lang=zh');
+  network='error';
+  assert.equal(await go('index.html?lang=en'),scope);
+  network='offline';
+  assert.equal(await go('?lang=zh'),scope);
+  assert.equal(await go('privacy.html'),scope+'privacy.html');
+  assert.equal(go('private-photo.jpg'),undefined);
+});
 test('upgrading does not touch other sites or installations', async () => {
   const { removed } = await boot();
   assert.deepEqual(removed, ['printset-shell:'+scope+':old']);

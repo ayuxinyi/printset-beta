@@ -5,7 +5,8 @@ import json
 import re
 import zipfile
 from pathlib import Path
-from build import ROOT, load, bundle, build
+from build import ROOT, EXTENSION_FILES, load, bundle, build
+from check_build import check_extension
 
 def samples():
     rows=json.loads(re.search(r'const SAMPLES\s*=\s*(\[.*?\]);',load('samples.js'),re.S)[1])
@@ -38,3 +39,14 @@ if __name__=='__main__':
         'Printset.html':html, 'START-HERE.txt':(ROOT/'docs/START.txt').read_bytes(),
         **samples()
     })
+    check_extension()
+    # Only allowlisted extension files enter the upload. The user-facing
+    # archive retains the original extension/ directory and installation guide.
+    assets={name:(ROOT/'extension'/name).read_bytes() for name in EXTENSION_FILES}
+    package(base/'Printset-Web-Store.zip',assets)
+    public=base/'Printset-Chrome-Extension.zip'
+    package(public,{
+        **{'extension/'+name:data for name,data in assets.items()},
+        'docs/CHROME-EXTENSION.md':(ROOT/'docs/CHROME-EXTENSION.md').read_bytes()
+    })
+    (ROOT/'docs'/public.name).write_bytes(public.read_bytes())

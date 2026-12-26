@@ -1,15 +1,22 @@
 {
   "manifest_version": 3,
-  "name": "Printset｜数字画上架检查",
+  "name": "__MSG_name__",
   "short_name": "Printset",
-  "version": "1.0.0",
-  "description": "在浏览器中检查数字画套装的漏图、重复文件和像素不足，并按比例生成交付 ZIP。",
+  "version": "1.1.0",
+  "default_locale": "en",
+  "description": "__MSG_description__",
+  "background": { "service_worker": "action.js" },
   "action": {
-    "default_title": "打开 Printset",
-    "default_popup": "popup.html"
+    "default_title": "__MSG_open__",
+    "default_icon": { "16": "icon-16.png", "32": "icon-32.png" }
   },
   "icons": {
-    "192": "icon-192.png",
-    "512": "icon-512.png"
+    "16": "icon-16.png",
+    "32": "icon-32.png",
+    "48": "icon-48.png",
+    "128": "icon-128.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'none'"
   }
 }

@@ -5,7 +5,7 @@ import json
 import re
 import struct
 import subprocess
-from build import ROOT, VERSION, ASSETS, build, bundle, sha
+from build import ROOT, VERSION, ASSETS, EXTENSION_FILES, build, bundle, sha
 
 
 class Markup(HTMLParser):
@@ -58,6 +58,40 @@ def inspect(page, portable):
     return len(ids)
 
 
+def check_extension():
+    folder = ROOT/'extension'
+    manifest = json.loads((folder/'manifest.json').read_bytes())
+    assert manifest['version'] == VERSION and manifest['manifest_version'] == 3
+    assert not set(manifest).intersection({'permissions', 'host_permissions', 'content_scripts',
+        'optional_permissions', 'optional_host_permissions', 'web_accessible_resources'})
+    assert manifest['background'] == {'service_worker':'action.js'}
+    assert 'default_popup' not in manifest['action']
+    for path in EXTENSION_FILES:
+        assert (folder/path).is_file(), path
+    for size, path in manifest['icons'].items():
+        raw = (folder/path).read_bytes()
+        assert path in EXTENSION_FILES and struct.unpack('>II',raw[16:24])==(int(size),int(size))
+    for lang in ('en','zh_CN'):
+        messages = json.loads((folder/'_locales'/lang/'messages.json').read_bytes())
+        for name in re.findall(r'__MSG_(\w+?)__',json.dumps(manifest)):
+            assert messages[name]['message']
+        assert len(messages['description']['message']) <= 132
+    html = (folder/'workbench.html').read_text()
+    dom = Markup(html)
+    assert dom.get('script') == [{'src':'workbench.js'}] and '</style>' not in html
+    assert not [a for a in dom.get('a') if not a.get('href','').startswith('#')]
+    assert all(not k.startswith('on') for _,attrs in dom.attributes for k in attrs)
+    assert all(el['href'] in EXTENSION_FILES for el in dom.get('link'))
+    policy = manifest['content_security_policy']['extension_pages']
+    assert policy in html and "connect-src 'none'" in policy and "script-src 'self'" in policy
+    assert 'unsafe-' not in policy
+    for name in ['workbench.js','action.js']:
+        js = (folder/name).read_text()
+        assert not any(term in js for term in ['new Function(', 'eval(', 'serviceWorker.register', 'fetch('])
+        subprocess.run(['node','--check',str(folder/name)],check=True)
+    print('Validated packaged extension, local scripts, icons and both locales.')
+
+
 if __name__=='__main__':
     build(check=True)
     html=(ROOT / 'index.html').read_text()
@@ -73,3 +107,4 @@ if __name__=='__main__':
     assert '隐私' in (ROOT/'privacy.html').read_text()
     assert 'serviceWorker' in html
     print('Web and offline markup validated.', inspect(html, False), inspect(bundle(True),True), 'unique IDs')
+    check_extension()

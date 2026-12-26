@@ -1,0 +1,5 @@
+{
+  "name": {"message":"Printset｜数字画上架检查"},
+  "description": {"message":"在本机检查数字画的漏图、比例、像素和重复文件，按 5 种打印比例打包 JPG 和 PNG。无需联网。"},
+  "open": {"message":"打开 Printset"}
+}

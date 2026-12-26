@@ -17,18 +17,22 @@ function busy(value) {
 function updateActions() {
   const real = state.mode === 'files', empty = !state.items.length;
   const demo = state.mode === 'bad' || state.mode === 'good';
+  $('drop').classList.toggle('has-files', real);
   $('add').hidden = !real;
   $('pick').className = real ? '' : 'primary';
   $('pick').textContent = real || state.prior ? t('替换全部','Replace all') : t('选择图片','Choose images');
-  $('clear').hidden = !!state.prior;
+  $('clear').hidden = !real;
   $('clear').disabled = empty;
-  $('drop-title').textContent = real ? t('拖到这里追加图片','Drop more images here to add them') :
-    t('拖入一套裁好的 JPG 或 PNG','Drop a set of cropped JPGs or PNGs here');
+  $('drop-title').textContent = real ? t('拖到这里追加图片','Drop more images here') :
+    t('拖入裁好的 JPG 或 PNG','Drop cropped JPGs or PNGs');
+  $('limits').textContent = real ?
+    t('已选 '+state.items.length+' 张','Selected '+state.items.length+' files')+' · '+bytes(state.items.reduce((sum,x)=>sum+x.file.size,0)) :
+    t('最多 50 张，合计 150 MB','Up to 50 files, 150 MB total');
   $('manage').hidden = !real;
-  $('fix').hidden = state.mode !== 'bad';
-  $('demo').hidden = state.mode === 'bad' && !state.prior;
+  $('fix').hidden = !demo || state.result?.ready;
+  $('demo').hidden = state.mode === 'bad' && !state.prior && !state.result?.ready;
   $('demo').textContent = state.prior ? t('回到我的图片','Back to my files') :
-    demo ? t('重看问题示例','Review sample errors') : t('查看问题示例','Try a sample');
+    demo ? t('重看问题示例','Review sample errors') : t('查看示例','Try a sample');
   $('export').disabled = !state.result?.ready;
   $('export').textContent = demo ? t('下载示例包','Download sample') : t('下载交付包','Download bundle');
   $('log').disabled = empty;
@@ -39,7 +43,6 @@ function render(editor=true) {
   message();
   message('',false,'saved');
   const real = state.mode === 'files', empty = !state.items.length;
-  const sample = !real && !empty;
   let result;
   try {
     result = Printset.inspect(state.items, config());
@@ -50,25 +53,21 @@ function render(editor=true) {
   state.result = result;
   const total = Math.max(result.rows.length,result.count) * result.targets.length;
   $('h').textContent = empty ? t('等待图片','Waiting for images') :
-    real ? t('我的套装','My print set') :
-      state.mode === 'bad' ? t('示例 · 三幅作品','Sample · Three artworks') : t('示例 · 完整套装','Sample · Complete set');
+    real ? t('我的作品','My artwork') : t('示例作品','Sample artwork');
   const score = result.passed+' / '+total;
   const n = state.items.length;
-  $('s').textContent = empty ? '' : t('已读 '+n+' 个文件，'+score+' 个位置通过。',n+' files · '+score+' slots passed.');
+  const groups = result.rows.length;
+  $('s').textContent = empty ? '' : t(groups+' 幅画 · '+n+' 张图 · '+score+' 通过',
+    groups+(groups===1?' artwork':' artworks')+' · '+n+(n===1?' file':' files')+' · '+score+' passed');
+  $('settingSummary').textContent = $('tier').selectedOptions[0].textContent+' · '+$('ppi').value+' PPI';
   $('countHint').hidden = !real || $('count').value!=='0';
-  $('countHint').textContent = t('自动识别到 '+result.rows.length+' 幅。选定实际作品数，才能发现整幅漏选。','Detected '+result.rows.length+' artworks. Set the intended count to catch a missing artwork.');
+  $('countHint').textContent = t('自动识别到 '+groups+' 幅。手动指定作品数才能发现整幅漏选。','Set the intended artwork count to catch a whole missing artwork.');
   paintGrid(result,real);
   paintResult(result,real);
   $('edit').hidden = !real;
   if (editor) paintEditor(result);
-  if (real && editor) {
-    const covers = result.rows.slice(0,3).filter(row => row.cover);
-    $('prints').replaceChildren(...covers.map(row => thumb(row.cover)));
-  } else if (sample && editor) {
-    $('prints').replaceChildren();
-    for (const row of result.rows.slice(0,3)) if (row.cover) $('prints').append(thumb(row.cover));
-  }
-  if (empty) $('prints').replaceChildren();
+  const covers = real ? [] : result.rows.filter(row => row.cover).slice(0,3);
+  $('prints').replaceChildren(...covers.map(row => thumb(row.cover)));
   if (!state.busy) updateActions();
 }
 
@@ -99,8 +98,12 @@ function reset() {
 
 async function read(files, action='all', mode='files') {
   if (state.busy || !files.length) return;
+  const firstLoad = state.mode==='empty' && mode==='bad' && !state.result?.rows.length && document.activeElement===document.body;
   const replacing = Number.isInteger(action);
-  const append = action === 'add' && state.mode === 'files';
+  const slot = typeof action === 'object' ? action : null;
+  if (slot && (state.mode !== 'files' || files.length !== 1 || slot.files.length ||
+      !state.result.issues.includes(slot))) return;
+  const append = (!!slot || action === 'add') && state.mode === 'files';
   const keep = replacing || append ? state.items.slice() : [];
   const sources = keep.map(item=>item.file);
   if (replacing) sources.splice(action,1);
@@ -116,7 +119,17 @@ async function read(files, action='all', mode='files') {
       message(t('正在本机读取图片 ','Reading locally ')+progress,true);
       incoming.push(await decodeImage(file));
     }
-    if (replacing) {
+    if (slot) {
+      const file = incoming[0];
+      if (file.bad || file.actual !== slot.goal.code) {
+        message(t('未补入。请选择 '+slot.group+' 的 '+label(slot.goal.code)+' 图片，其他文件已保留。',
+          'Nothing added. Choose a valid '+label(slot.goal.code)+' image for '+slot.group+'.'));
+        return;
+      }
+      file.group = slot.group;
+      file.slot = slot.goal.code;
+      keep.push(file);
+    } else if (replacing) {
       if (incoming[0].bad) {
         message(t('替换文件无法读取，已保留原文件。','Could not read the replacement. The previous file is unchanged.'));
         return;
@@ -129,7 +142,9 @@ async function read(files, action='all', mode='files') {
       keep.splice(action,1,incoming[0]);
     } else keep.push(...incoming);
     const checked = await Printset.duplicates(keep);
-    if (mode!=='files') {
+    if (mode==='repair') {
+      mode='bad';
+    } else if (mode!=='files') {
       if (state.mode==='files') state.prior=rememberSet();
       state.manualCount=false;
       $('ppi').value='150';
@@ -144,6 +159,7 @@ async function read(files, action='all', mode='files') {
     state.mode=mode;
     if (!replacing) $('edit').open=false;
     render();
+    if (mode==='bad' && state.result.ready) state.mode='good';
   } catch(error) {
     console.error(error);
     message(t('读取失败，请从本地磁盘重新选择文件。','Could not read the files. Reselect them from a local drive.'));
@@ -151,6 +167,22 @@ async function read(files, action='all', mode='files') {
     busy(false);
   }
   if (replacing && $('edit').open) focusEntry(state.items[action]);
+  else if (!firstLoad && (replacing || slot || mode!=='files')) $('h').focus({preventScroll:true});
+}
+
+// Only the three intentional practice errors have a bundled, corrected file.
+function sampleReplacement(cell) {
+  if (state.mode !== 'bad' || $('ppi').value !== '150' || $('tier').value !== '1' || $('last').value !== '0') return null;
+  const key = cell.group+'_'+cell.goal.code+'.png';
+  const expected = {'Dune_3x4.png':'missing','Tide_4x5.png':'small','Mesa_11x14.png':'duplicate'};
+  if (expected[key] !== cell.type) return null;
+  return () => {
+    const [replacement] = sampleFiles(true,key);
+    const files = state.items.map(item=>item.file);
+    if (cell.item) files[state.items.indexOf(cell.item)] = replacement;
+    else files.push(replacement);
+    read(files,'all','repair');
+  };
 }
 async function removeItem(index) {
   if (state.busy) return;
@@ -173,7 +205,7 @@ function choose(action) {
   if (state.busy) return;
   const input = $('files');
   input.value = '';
-  input.multiple = !Number.isInteger(action);
+  input.multiple = action==='all' || action==='add';
   const restore = () => {
     input.value='';
     input.multiple=true;
@@ -273,6 +305,7 @@ function start() {
     if (files.length) read(files,state.mode==='files'?'add':'all');
     else message(t('请拖入 JPG 或 PNG 文件。','Drop JPG or PNG files here.'));
   };
+  if (matchMedia('(max-width: 960px)').matches) $('settings').open = false;
   edition.init?.();
   copyLanguage();
   showConnection();

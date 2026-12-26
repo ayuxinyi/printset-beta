@@ -9,12 +9,12 @@
   <meta name="theme-color" content="#164e3a">
 @@WEB_LINKS@@
   <title>@@NAME@@ | Printable wall art checker</title>
-  <style>@@CSS@@</style>
+  @@STYLES@@
 </head>
 <body>
   <noscript>Printset needs JavaScript to check your files on this device. 请启用 JavaScript 在本机检查图片。</noscript>
   <header>
-    <div class="brand"><img src="@@ICON@@" width="34" height="34" alt="">@@NAME@@</div>
+    <div class="brand"><img src="@@ICON@@" width="32" height="32" alt="">@@NAME@@</div>
     <nav aria-label="Printset">
       <span id="connection"></span>
       <button type="button" id="help" class="text" data-z="使用指南" data-e="Quick guide">Quick guide</button>
@@ -22,37 +22,16 @@
     </nav>
   </header>
   <main>
-    <section class="intro" aria-labelledby="title">
-      <div class="intro-copy">
-        <p class="eyebrow" data-z="给数字画卖家的交付前检查" data-e="A pre-delivery check for digital art sellers"></p>
-        <h1 id="title" data-z="上架前，核对整套数字画" data-e="Check your print set">Check your print set</h1>
-        <p data-z="找出漏图、重复文件和像素不足的图片。通过后按比例打包，保留每张原图。" data-e="Find missing sizes, identical files and undersized prints. Pack your originals into one ZIP per ratio."></p>
-        <div class="hero-meta" aria-label="Printset workflow">
-          <span><b>01</b><span data-z="导入裁好的图片" data-e="Import cropped images"></span></span>
-          <span><b>02</b><span data-z="逐幅检查问题" data-e="Review every slot"></span></span>
-          <span><b>03</b><span data-z="下载交付包" data-e="Export delivery ZIPs"></span></span>
-        </div>
-      </div>
-      <div id="prints" aria-hidden="true"></div>
-    </section>
-    <section class="purpose" aria-labelledby="purpose-title">
-      <div class="purpose-lead">
-        <p class="drop-kicker" data-z="它是做什么的" data-e="What Printset does"></p>
-        <h2 id="purpose-title" data-z="把上架前的文件核对变成一个清晰流程" data-e="Turn pre-listing file checks into one clear flow"></h2>
-        <p data-z="如果你卖数字画，通常要为每幅作品准备多种打印比例。Printset 会在交付前替你数一遍、查一遍、打包一遍。" data-e="If you sell digital wall art, each artwork usually needs several print ratios. Printset counts, checks and packages the set before delivery."></p>
-      </div>
-      <div class="purpose-grid">
-        <div><b>01</b><strong data-z="找漏图" data-e="Find missing files"></strong><span data-z="确认每幅作品的每种比例都在。" data-e="Confirm every artwork has every promised ratio."></span></div>
-        <div><b>02</b><strong data-z="查问题" data-e="Catch risky files"></strong><span data-z="识别重复文件和像素不足。" data-e="Flag identical copies and undersized images."></span></div>
-        <div><b>03</b><strong data-z="做交付包" data-e="Make delivery ZIPs"></strong><span data-z="按比例生成可上传的 ZIP。" data-e="Create one upload-ready ZIP per ratio."></span></div>
-      </div>
-    </section>
+    <div class="intro">
+      <h1 id="title" data-z="数字画上架检查" data-e="Printable art checker">Printable art checker</h1>
+      <p data-z="检查每幅画的 5 种打印比例，找出漏图、重复文件和像素不足的图片。通过后按比例打包。" data-e="Check five ratios per artwork for missing, duplicate or undersized files. Download one ZIP per ratio."></p>
+    </div>
+    <div class="workspace">
+    <aside>
     <section class="drop" id="drop" aria-labelledby="drop-title">
-      <div>
-        <p class="drop-kicker" data-z="第一步 · 选择一整套文件" data-e="Step 1 · Choose one complete set"></p>
-        <h2 id="drop-title" data-z="拖入一套裁好的 JPG 或 PNG" data-e="Drop a set of cropped JPGs or PNGs here"></h2>
-        <p id="names" data-z="同一幅画用相同前缀，如 Dune_2x3.jpg、Dune_3x4.jpg。最多 50 张，共 150 MB。" data-e="Use one name per artwork, like Dune_2x3.jpg and Dune_3x4.jpg. Up to 50 files, 150 MB total."></p>
-      </div>
+      <div id="prints" aria-hidden="true"></div>
+      <h2 id="drop-title" data-z="拖入裁好的 JPG 或 PNG" data-e="Drop cropped JPGs or PNGs"></h2>
+      <p id="limits" data-z="最多 50 张，合计 150 MB" data-e="Up to 50 files, 150 MB total"></p>
       <div class="actions">
         <button id="add" class="primary" data-z="追加图片" data-e="Add files" hidden></button>
         <button id="pick" class="primary" aria-describedby="names" data-z="选择图片" data-e="Choose images">Choose images</button>
@@ -61,29 +40,35 @@
       <input id="files" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" multiple hidden>
     </section>
     <p id="notice" role="status" aria-live="polite"></p>
+    <p id="names"><span data-z="同一幅画用相同的文件名前缀" data-e="Use the same prefix for each artwork"></span><span class="example-names">Dune_2x3.jpg · Dune_3x4.jpg</span></p>
+    <details id="settings" open>
+      <summary><span data-z="打印设置" data-e="Print settings"></span><span id="settingSummary"></span></summary>
     <div id="inputs">
       <label><span data-z="作品数" data-e="Artworks"></span><select id="count"><option value="0" data-z="自动" data-e="Auto"></option></select></label>
-      <label><span data-z="打印精度" data-e="Resolution"></span><select id="ppi"><option>150</option><option>200</option><option>240</option><option>300</option></select> PPI</label>
+      <label><span data-z="精度 (PPI)" data-e="PPI"></span><select id="ppi"><option>150</option><option>200</option><option>240</option><option>300</option></select></label>
       <label><span data-z="打印尺寸" data-e="Print sizes"></span><select id="tier">
         <option value="0" data-z="小幅" data-e="Small"></option>
         <option value="1" data-z="标准" data-e="Standard" selected></option>
         <option value="2" data-z="大幅" data-e="Large"></option>
       </select></label>
       <label><span data-z="后两种比例" data-e="Last two ratios"></span><select id="last"></select></label>
-      <button id="log" class="text" data-z="保存检查清单" data-e="Save checklist"></button>
+
     </div>
-@@OPTIONS@@
     <p id="countHint" class="hint" hidden></p>
+    </details>
+    </aside>
+    <div class="results">
+@@OPTIONS@@
     <div class="frame">
       <div class="boardhead">
         <div>
-          <h2 id="h"></h2>
+          <h2 id="h" tabindex="-1"></h2>
           <p id="s" aria-live="polite"></p>
         </div>
         <div class="actions">
           <button id="demo" data-z="查看问题示例" data-e="Try a sample"></button>
           <button id="fix" data-z="换成完整示例" data-e="Load corrected sample" hidden></button>
-          <button id="manage" data-z="调整文件分组" data-e="Edit groups" hidden></button>
+          <button id="manage" data-z="调整分组" data-e="Edit groups" aria-controls="edit" hidden></button>
         </div>
       </div>
       <div class="wrap" role="region" aria-labelledby="h" tabindex="0">
@@ -91,13 +76,18 @@
         <p id="none" hidden></p>
       </div>
       <section class="issues" id="issues" aria-live="polite" hidden></section>
-    </div>
     <div class="below">
       <div>
         <p id="reason"></p>
         <p id="saved" role="status" aria-live="polite"></p>
       </div>
-      <button id="export" class="primary" disabled data-z="下载交付包" data-e="Download bundle"></button>
+      <div class="actions">
+      <button id="log" class="text" data-z="保存检查清单" data-e="Save checklist"></button>
+      <button id="export" class="primary" aria-describedby="reason" disabled data-z="下载交付包" data-e="Download bundle"></button>
+    </div>
+    </div>
+    </div>
+    </div>
     </div>
     <details id="edit" hidden>
       <summary data-z="核对文件名和分组" data-e="Review filenames and grouping"></summary>
@@ -107,10 +97,10 @@
     <details id="guide">
       <summary data-z="使用指南与检查规则" data-e="Quick guide and checks"></summary>
       <ol>
-        <li data-z="先选整套已经裁好的图片，或点“换成完整示例”看打包效果。选你的文件会直接替换示例。" data-e="Start with prepared images or try the corrected sample. Your first selection replaces the sample."></li>
-        <li data-z="选择作品数、出售的打印尺寸和精度。3 幅画各 5 种比例就需要 15 张图。自动计数无法发现整幅作品漏选。" data-e="Match the count, print sizes and PPI to your listing. Three artworks in five sizes need 15 files. Auto count can miss a whole artwork."></li>
+        <li data-z="先用示例练习。点标出问题的格子，逐张换好示例图，或点“换成完整示例”直接试打包。导入自己的图片后，示例会自动移开。" data-e="Open each highlighted cell to fix the sample one file at a time, or load the corrected sample to try a download. Your first import replaces the sample."></li>
+        <li data-z="在“打印设置”中选择作品数、打印尺寸和精度。3 幅画各 5 种比例就需要 15 张图。自动计数无法发现整幅作品漏选。" data-e="Match the count, print sizes and PPI to your listing. Three artworks in five sizes need 15 files. Auto count can miss a whole artwork."></li>
         <li data-z="比例取短边除以长边，横竖图都可以。尺寸乘以每英寸像素数（PPI）后四舍五入。比例允许 0.6% 误差。" data-e="Both orientations work. We divide the short side by the long side, allow 0.6% ratio error and round size in inches × pixels per inch (PPI)."></li>
-        <li data-z="若分组有误，点表格中的文件检查。缺图用“追加图片”，尺寸不够请换原图。只有内容完全相同的文件会标记为重复。" data-e="Select a file in the table to check its group. Add any missing images and replace small files. Only byte-identical copies are flagged."></li>
+        <li data-z="点格子可以查看文件、补图或替换。补图时请选对应作品的正确比例。需要一次补多张就用“追加图片”。只有内容完全相同的文件会标记为重复。" data-e="Select a cell to inspect a file, fill that slot or replace the image. Choose Add files to fill several gaps at once. Only byte-identical copies are flagged."></li>
         <li data-z="下载后只解压外层一次。把里面各比例的 ZIP 分别上传。每包限 20,000,000 字节，含说明和 ZIP 自身开销。" data-e="Unzip the download once. Upload the inner ZIPs separately. Each must fit within 20,000,000 bytes including guides and archive overhead."></li>
       </ol>
       <p data-z="原图与元数据会保留，分享前请检查隐私、版权、构图与真实清晰度。这里不裁图、不放大，也不连接店铺。" data-e="Images keep their metadata. Review privacy, rights, crops and sharpness yourself. Printset does no cropping, upscaling or shop uploads."></p>
@@ -121,6 +111,15 @@
       @@PRIVACY@@
     </details>
   </main>
+  <dialog id="preview" closedby="any" aria-labelledby="preview-title" aria-describedby="description">
+    <form method="dialog"><button id="close" type="submit" autofocus>×</button></form>
+    <div id="proof"></div>
+    <div class="caption">
+      <h2 id="preview-title"></h2>
+      <div id="description"></div>
+      <div class="actions" id="tools"></div>
+    </div>
+  </dialog>
   <footer>
     <span>@@NAME@@ @@VERSION@@</span>
     <span data-z="独立工具，与 Etsy 无关联。" data-e="Independent tool. Not affiliated with Etsy."></span>

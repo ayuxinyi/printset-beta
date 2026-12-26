@@ -32,12 +32,26 @@ function assetFor(req) {
   return files.has(key) ? key : null;
 }
 
-// Never cache an image the customer picked, an arbitrary URL, or an error page.
+// Try the current HTML on navigation. Only the install step can write to
+// the offline shell, so a redirect, error page or stale response never replaces it.
+async function respond(request, key) {
+  const cache = await caches.open(CACHE);
+  if (request.mode === 'navigate') {
+    try {
+      const response = await fetch(request, {cache:'no-cache'});
+      if (response.ok) return response;
+      return await cache.match(key) || response;
+    } catch (error) {
+      const saved = await cache.match(key);
+      if (saved) return saved;
+      throw error;
+    }
+  }
+  return await cache.match(key) || fetch(request);
+}
+
 self.addEventListener('fetch', event => {
   const key = assetFor(event.request);
   if (!key) return;
-  event.respondWith((async () => {
-    const cached = await (await caches.open(CACHE)).match(key);
-    return cached || fetch(event.request);
-  })());
+  event.respondWith(respond(event.request, key));
 });

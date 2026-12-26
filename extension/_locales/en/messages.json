@@ -1,0 +1,5 @@
+{
+  "name": {"message":"Printset | Printable Art Checker"},
+  "description": {"message":"Find missing print ratios, low resolution and exact duplicates. Pack original JPGs and PNGs into five ZIPs, even offline."},
+  "open": {"message":"Open Printset"}
+}

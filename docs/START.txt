@@ -4,8 +4,9 @@ Check a printable wall art set in your browser.
 
 1. Extract the downloaded ZIP to a folder. Double-click Printset.html.
    A current desktop browser is recommended. No installer or account is needed.
-2. You will see three errors on purpose. Click “Load corrected sample” to
-   see all 15 slots pass. “Download sample” exports the demonstration only.
+2. The sample has three deliberate errors. Open a highlighted cell to fix one,
+   or choose “Load corrected sample” to see all 15 slots pass. Choose
+   “Download sample” to export the demonstration only.
 3. To practice the actual import, click “Choose images” and select the 15
    files in Examples. Set Artworks to 3, Resolution to 150 PPI, Print sizes
    to Standard and Last two ratios to 11×14 + ISO A. Review all thumbnails.
@@ -19,8 +20,9 @@ Match the print sizes and resolution to what you promised buyers. Use five
 prepared JPGs or PNGs per artwork. Give them a common prefix, for example
 Dune_2x3.jpg, Dune_3x4.jpg, Dune_4x5.jpg, Dune_11x14.jpg and Dune_A3.jpg.
 Set the intended number of artworks to catch a completely missing work.
-Click a file in the table to review it. Use “Add files” to fill a gap,
-“Replace” to swap an image or “Edit groups” to fix the names. “Replace all”
+Click a cell to review it. Use “Fill this slot” for one missing image or
+“Add files” for several. Use “Replace image” to swap an image or “Edit groups”
+to fix the names. “Replace all”
 starts a new set. “Save checklist” includes the original-to-export name map.
 
 Each original remains unchanged, including metadata. All checks run locally.
@@ -32,15 +34,16 @@ The example files are for testing. Use your own artwork for your listings.
 中文快速上手
 ------------
 1. 先把压缩包解压到一个文件夹，双击 Printset.html。建议用电脑浏览器打开。
-2. 开头三个问题是故意放入的示例。点“换成完整示例”，15 个位置就会通过。
+2. 示例有三个问题。点橙色格子逐个修复，或点“换成完整示例”让 15 项全部通过。
 3. 要练习导入，点“选择图片”，全选 Examples 中的 15 张图。作品数选 3，
    打印精度选 150 PPI，打印尺寸选“标准”，后两种比例选 11×14 + ISO A。
 4. 点“下载交付包”。解压下载的总包一次，里面是五个按比例整理的 ZIP，
    各含一份英文打印说明。请用自己的作品上架，并在上传前核对每个内包。
 
 实际使用时按商品承诺选尺寸、打印精度和作品数。自动计数无法发现整幅漏选。
-同一幅画使用相同的文件名前缀。缺图片点“追加图片”，图片有误时点表中对应
-位置后按“替换”，分组不对就修改作品名。选择“替换全部”会开始一套新图片。
+同一幅画使用相同的文件名前缀。点漏图格子选“补上这张图”可直接指定作品和比例。
+多张图用“追加图片”。图片有误时点对应格子再选“替换图片”。分组不对可修改作品名。
+选择“替换全部”会开始一套新图片。
 使用“保存检查清单”可保留原文件与导出文件名的对照。
 
 图片只在本机处理。每套最多 50 张、合计 150 MB，单个内包最多 20,000,000 字节，
